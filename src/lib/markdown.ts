@@ -101,6 +101,8 @@ function findFaqs(markdown: string): Faq[] {
   return faqs;
 }
 
+const BYLINE_BLOCK = /^(?:[*_]{0,2}(?:by|written by|author|read time|reading time|filed|published|updated|photograph|photo|image)[*_]{0,2}\s*:[*_]{0,2}[^\n]*(?:\n|$))+/i;
+
 export function renderMarkdown(markdown: string): RenderedMarkdown {
   let source = (markdown ?? '').replace(/\r\n/g, '\n').trimStart();
   let heading: string | null = null;
@@ -109,6 +111,9 @@ export function renderMarkdown(markdown: string): RenderedMarkdown {
     heading = stripInline(h1[1]);
     source = source.slice(h1[0].length);
   }
+  // Some posts open with a "By: / Read time: / Filed: / Photograph:" block. The page shows its own
+  // byline, so drop that block (and keep it out of the summary text).
+  source = source.trimStart().replace(BYLINE_BLOCK, '').trimStart();
   let html = marked.parse(source, { async: false }) as string;
   html = html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
   return { heading, html, faqs: findFaqs(source), text: stripInline(source) };
