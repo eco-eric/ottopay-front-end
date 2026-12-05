@@ -7,10 +7,15 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  /** Full canonical URL; defaults to this page's own address on ottopay.pro. */
+  canonical?: string;
+  ogType?: 'website' | 'article';
+  /** Extra JSON-LD blocks for this page. */
+  jsonLd?: unknown[];
 }
 
-const { title, description, ogImage = '/og-image.jpg' } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, ogImage = '/og-image.jpg', ogType = 'website', jsonLd = [] } = Astro.props;
+const canonical = Astro.props.canonical ? new URL(Astro.props.canonical) : new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -25,7 +30,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.png" type="image/png" />
     <meta name="theme-color" content="#f4f3ee" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="OttoPay" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -54,6 +59,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'EcoSource IQ' },
     })} />
+    {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

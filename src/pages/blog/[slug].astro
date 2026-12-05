@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Article from '../../components/Article.astro';
+import { getBlogPosts, formatDate, plainTitle, type BlogPost } from '../../lib/content';
+import { renderMarkdown, summary } from '../../lib/markdown';
+import { articleLd, authorName, breadcrumbLd, canonicalFor, faqLd, storedLd } from '../../lib/seo';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts();
+  return posts.map((post) => ({ params: { slug: post.slug }, props: { post, others: posts.filter((p) => p.slug !== post.slug) } }));
+}
+
+const { post, others } = Astro.props as { post: BlogPost; others: BlogPost[] };
+const path = `/blog/${post.slug}`;
+const body = renderMarkdown(post.body_markdown);
+const heading = body.heading || plainTitle(post.title);
+const description = post.meta_description || post.excerpt || summary(body.text);
+const canonical = canonicalFor(post.canonical_url, path);
+const image = post.og_image_url || post.hero_image_url;
+
+const jsonLd = storedLd(post.structured_data) ?? [
+  articleLd({
+    type: 'BlogPosting',
+    headline: heading,
+    description,
+    url: canonical,
+    image,
+    author: authorName(post.author_name),
+    published: post.published_at,
+    modified: post.updated_at,
+  }),
+  ...(body.faqs.length ? [faqLd(body.faqs)] : []),
+  breadcrumbLd([
+    { name: 'Home', path: '' },
+    { name: 'Blog', path: '/blog' },
+    { name: heading, path },
+  ]),
+];
+
+const related = others.slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, label: plainTitle(p.title), note: formatDate(p.published_at) }));
+---
+
+<Base
+  title={post.meta_title || post.og_title || post.title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={image || undefined}
+  jsonLd={jsonLd}
+>
+  <Article
+    kind="Blog"
+    kindHref="/blog"
+    heading={heading}
+    author={authorName(post.author_name)}
+    date={formatDate(post.published_at)}
+    heroImage={post.hero_image_url}
+    heroAlt=""
+    html={body.html}
+    related={related}
+    relatedTitle="More from the blog"
+  />
+</Base>

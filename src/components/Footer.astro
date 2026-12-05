@@ -22,6 +22,15 @@ const year = new Date().getFullYear();
       <a href="https://app.ottopay.pro/auth">Log in</a>
     </nav>
 
+    <nav aria-label="Resources">
+      <h4>Resources</h4>
+      <a href="/blog">Blog</a>
+      <a href="/guides">Guides for the trades</a>
+      <a href="/hvac">HVAC</a>
+      <a href="/plumbing">Plumbing</a>
+      <a href="/roofing">Roofing</a>
+    </nav>
+
     <nav aria-label="Company">
       <h4>Company</h4>
       <a href="/about">About</a>
@@ -45,11 +54,19 @@ const year = new Date().getFullYear();
   .footer-inner {
     display: grid;
     gap: 40px;
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer-inner .about {
+    grid-column: 1 / -1;
+  }
+  @media (min-width: 760px) {
+    .footer-inner .about {
+      grid-column: auto;
+    }
   }
   @media (min-width: 760px) {
     .footer-inner {
-      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
     }
   }
   .brand {
