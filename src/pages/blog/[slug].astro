@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Article from '../../components/Article.astro';
-import { getBlogPosts, formatDate, plainTitle, type BlogPost } from '../../lib/content';
+import { getBlogPosts, formatDate, plainTitle, type BlogPost, imageSrc } from '../../lib/content';
 import { renderMarkdown, summary } from '../../lib/markdown';
 import { articleLd, authorName, breadcrumbLd, canonicalFor, faqLd, storedLd } from '../../lib/seo';
 
@@ -45,7 +45,7 @@ const related = others.slice(0, 3).map((p) => ({ href: `/blog/${p.slug}`, label:
   description={description}
   canonical={canonical}
   ogType="article"
-  ogImage={image || undefined}
+  ogImage={imageSrc(image, 1200) || undefined}
   jsonLd={jsonLd}
 >
   <Article

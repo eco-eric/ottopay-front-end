@@ -2,6 +2,7 @@
 // Shared layout for blog posts and the SEO pages: heading, byline, hero image, the body,
 // a sign-up box with the current plans, and links to related reading.
 import { APP_SIGNUP } from '../lib/markdown';
+import { imageSrc } from '../lib/content';
 
 interface Link {
   href: string;
@@ -42,7 +43,7 @@ const { kind, kindHref, heading, lede, author, date, heroImage, heroAlt = '', ht
 
   {heroImage && (
     <div class="container hero-wrap">
-      <img class="hero" src={heroImage} alt={heroAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
+      <img class="hero" src={imageSrc(heroImage, 1200)} srcset={imageSrc(heroImage, 800) !== heroImage ? `${imageSrc(heroImage, 800)} 800w, ${imageSrc(heroImage, 1200)} 1200w` : undefined} sizes="(min-width: 820px) 780px, 100vw" alt={heroAlt} width="1200" height="630" fetchpriority="high" decoding="async" />
     </div>
   )}
 

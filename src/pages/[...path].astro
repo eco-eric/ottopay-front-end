@@ -3,7 +3,7 @@
 // from the content_pages table, each at its own url_path.
 import Base from '../layouts/Base.astro';
 import Article from '../components/Article.astro';
-import { getContentPages, pageKind, plainTitle, formatDate, type ContentPage } from '../lib/content';
+import { getContentPages, pageKind, plainTitle, formatDate, type ContentPage, imageSrc } from '../lib/content';
 import { renderMarkdown, summary } from '../lib/markdown';
 import { articleLd, authorName, breadcrumbLd, canonicalFor, faqLd, storedLd } from '../lib/seo';
 
@@ -62,7 +62,7 @@ const related = all
   description={description}
   canonical={canonical}
   ogType="article"
-  ogImage={image || undefined}
+  ogImage={imageSrc(image, 1200) || undefined}
   jsonLd={jsonLd}
 >
   <Article

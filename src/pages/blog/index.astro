@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getBlogPosts, formatDate, plainTitle } from '../../lib/content';
+import { getBlogPosts, formatDate, plainTitle, imageSrc } from '../../lib/content';
 import { renderMarkdown, summary } from '../../lib/markdown';
 import { breadcrumbLd } from '../../lib/seo';
 
@@ -9,7 +9,7 @@ const posts = (await getBlogPosts()).map((p) => ({
   title: plainTitle(p.title),
   excerpt: p.excerpt || summary(renderMarkdown(p.body_markdown).text, 180),
   date: formatDate(p.published_at),
-  image: p.hero_image_url,
+  image: imageSrc(p.hero_image_url, 800),
 }));
 ---
 

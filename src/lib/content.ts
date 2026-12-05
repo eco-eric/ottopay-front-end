@@ -135,3 +135,15 @@ export function formatDate(iso: string | null | undefined): string {
 export function plainTitle(title: string): string {
   return title.replace(/\s*[|–—-]\s*OttoPay\s*$/i, '').trim();
 }
+
+const IMAGE_HOST = 'https://dugcfcefpmdkmqeudzpm.supabase.co/storage/v1/object/public/blog-images/';
+
+/**
+ * Blog images are large PNGs. On Vercel they go through Vercel's image resizer (allowed for the
+ * blog-images bucket in vercel.json); anything else is used as is.
+ */
+export function imageSrc(url: string | null | undefined, width: 480 | 800 | 1200 = 1200): string | null {
+  if (!url) return null;
+  if (!url.startsWith(IMAGE_HOST) || process.env.VERCEL !== '1') return url;
+  return `/_vercel/image?url=${encodeURIComponent(url)}&w=${width}&q=75`;
+}

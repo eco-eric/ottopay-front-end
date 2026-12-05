@@ -1,6 +1,24 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "images": {
+    "sizes": [
+      480,
+      800,
+      1200
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "minimumCacheTTL": 2678400,
+    "remotePatterns": [
+      {
+        "protocol": "https",
+        "hostname": "dugcfcefpmdkmqeudzpm.supabase.co",
+        "pathname": "/storage/v1/object/public/blog-images/**"
+      }
+    ]
+  },
   "redirects": [
     {
       "source": "/auth",
@@ -150,6 +168,11 @@
     {
       "source": "/terms",
       "destination": "https://app.ottopay.pro/terms",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "https://app.ottopay.pro/auth?mode=signup",
       "permanent": false
     }
   ]
