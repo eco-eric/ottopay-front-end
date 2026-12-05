@@ -56,20 +56,56 @@ import Icon from '../components/Icon.astro';
         </label>
         <button class="btn btn-primary" type="submit">Send message</button>
         <p class="fineprint">We reply within one business day.</p>
+        <p class="status" id="contact-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 </Base>
 
 <script>
-  // Submissions open the visitor's email client pre-filled until a form backend is wired in.
+  import { submitLead } from '../lib/leads';
+  import { leadProblem, splitName } from '../components/chat/chatClient';
+
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
+  const status = document.getElementById('contact-status');
+  const button = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const subject = encodeURIComponent(`OttoPay question from ${d.get('name')}${d.get('trade') ? ` (${d.get('trade')})` : ''}`);
-    const body = encodeURIComponent(`${d.get('message')}\n\n— ${d.get('name')}\n${d.get('email')}`);
-    window.location.href = `mailto:support@ottopay.pro?subject=${subject}&body=${body}`;
+    const name = String(d.get('name') ?? '').trim();
+    const email = String(d.get('email') ?? '').trim();
+    const trade = String(d.get('trade') ?? '').trim();
+    const message = String(d.get('message') ?? '').trim();
+    const problem = leadProblem({ name, email, note: '' }) ?? (message ? null : 'Please add a message.');
+    if (status) status.dataset.state = '';
+    if (problem) {
+      if (status) {
+        status.textContent = problem;
+        status.dataset.state = 'error';
+      }
+      return;
+    }
+    if (button) button.disabled = true;
+    try {
+      const { first, last } = splitName(name);
+      await submitLead(
+        { first_name: first, last_name: last, email, topic: 'general', trade: trade || null, message: message.slice(0, 5000) },
+        `[Contact] ${name}${trade ? ` (${trade})` : ''}`,
+      );
+      form.reset();
+      if (status) {
+        status.textContent = "Thanks! Your message is in. We'll reply by email within one business day.";
+        status.dataset.state = 'ok';
+      }
+    } catch (err) {
+      if (status) {
+        status.textContent = (err as Error).message;
+        status.dataset.state = 'error';
+      }
+    } finally {
+      if (button) button.disabled = false;
+    }
   });
 </script>
 
@@ -140,6 +176,22 @@ import Icon from '../components/Icon.astro';
   textarea:focus {
     outline: 3px solid var(--mint-2);
     border-color: var(--brand);
+  }
+  .status:empty {
+    display: none;
+  }
+  .status {
+    font-size: 0.95rem;
+    padding: 10px 12px;
+    border-radius: var(--radius-s);
+  }
+  .status[data-state='ok'] {
+    background: var(--mint);
+    color: var(--brand-deep);
+  }
+  .status[data-state='error'] {
+    background: #fbe9e7;
+    color: #8a2a1b;
   }
   .form .btn {
     justify-self: start;
