@@ -178,6 +178,8 @@ describe("the /api/chat handler", () => {
     expect((await handler(post({ messages: [{ role: "user", content: "hi" }] }))).status).toBe(503);
 
     process.env.OPENROUTER_API_KEY = "test-key";
+    expect(await (await handler(new Request("https://ottopay.pro/api/chat"))).json()).toEqual({ enabled: false });
+    process.env.CHAT_ENABLED = "true";
     let sentBody: { messages: { role: string; content: string }[] } | undefined;
     globalThis.fetch = (async (_u: string, init: RequestInit) => {
       sentBody = JSON.parse(String(init.body));
