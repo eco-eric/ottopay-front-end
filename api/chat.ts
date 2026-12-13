@@ -8,7 +8,7 @@
  *   OPENROUTER_API_KEY    required; the chat stays hidden without it. Never sent to the browser.
  *   CHAT_MODEL            optional OpenRouter model id (default anthropic/claude-haiku-5.5)
  *   CHAT_FALLBACK_MODEL   optional model used when the first is down (default google/gemini-2.5-flash-lite)
- *   CHAT_ENABLED          optional; "false" turns the chat off without a code change
+ *   CHAT_ENABLED          must be "true" to turn the chat on (off by default since Dec 2026)
  *   CHAT_ALLOWED_ORIGINS  optional extra site hostnames, comma separated
  *   VITE_APP_URL          already set; used for the sign-up link
  */
@@ -28,8 +28,9 @@ const json = (body: unknown, status = 200, extra: Record<string, string> = {}) =
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...extra },
   });
 
+// Off unless CHAT_ENABLED is "true" (Dec 2026: chat taken off the site for now).
 function chatEnabled(): boolean {
-  return Boolean(env("OPENROUTER_API_KEY")) && env("CHAT_ENABLED")?.toLowerCase() !== "false";
+  return Boolean(env("OPENROUTER_API_KEY")) && env("CHAT_ENABLED")?.toLowerCase() === "true";
 }
 
 export default async function handler(req: Request): Promise<Response> {
