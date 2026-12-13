@@ -59,7 +59,7 @@ const canonical = Astro.props.canonical ? new URL(Astro.props.canonical) : new U
       url: 'https://ottopay.pro',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@type': 'Organization', name: 'EcoSource IQ' },
-    })} />
+    }).replace(/</g, '\\u003c')} />
     {jsonLd.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
