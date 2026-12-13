@@ -1,0 +1,82 @@
+---
+// One page that links every SEO page, grouped by kind, so visitors and search engines can find them.
+import Base from '../layouts/Base.astro';
+import { getContentPages, pageKind, plainTitle } from '../lib/content';
+import { breadcrumbLd } from '../lib/seo';
+
+const GROUPS = [
+  { kind: 'Trade guide', title: 'By trade' },
+  { kind: 'Local guide', title: 'By city' },
+  { kind: 'Comparison', title: 'Compare OttoPay' },
+  { kind: 'Feature', title: 'Features in depth' },
+  { kind: 'Free tool', title: 'Free tools and templates' },
+  { kind: 'Guide', title: 'More guides' },
+];
+
+const pages = await getContentPages();
+const groups = GROUPS.map((g) => ({
+  ...g,
+  items: pages
+    .filter((p) => pageKind(p) === g.kind)
+    .map((p) => ({ href: p.url_path, label: plainTitle(p.title) }))
+    .sort((a, b) => a.label.localeCompare(b.label)),
+})).filter((g) => g.items.length);
+---
+
+<Base
+  title="Guides for Contractors | OttoPay"
+  description="Invoicing guides for HVAC, plumbing, electrical, roofing and other trades, local pages for Texas and Florida cities, honest software comparisons and free tools."
+  jsonLd={[breadcrumbLd([{ name: 'Home', path: '' }, { name: 'Guides', path: '/guides' }])]}
+>
+  <section class="section-tight">
+    <div class="container">
+      <div class="section-head">
+        <h1>Guides for the trades</h1>
+        <p class="lede">How invoicing and getting paid work in your trade and your city, how OttoPay compares with the big platforms, and free tools you can use today. For shorter reads, see the <a href="/blog">blog</a>.</p>
+      </div>
+      <div class="groups">
+        {groups.map((g) => (
+          <section class="group">
+            <h2>{g.title}</h2>
+            <ul>
+              {g.items.map((it) => (
+                <li><a href={it.href}>{it.label}</a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+    gap: 28px;
+  }
+  .group {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 22px 24px 24px;
+  }
+  .group h2 {
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+  }
+  .group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .group li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    line-height: 1.35;
+  }
+  .group li:last-child {
+    border-bottom: 0;
+  }
+</style>

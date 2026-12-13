@@ -1,0 +1,628 @@
+---
+// "Ask Otto" button and chat panel. Hidden until /api/chat says chat is on (the OpenRouter key is
+// set in Vercel), so the site looks the same as before until then.
+---
+
+<div id="site-chat" class="site-chat" data-app-url={import.meta.env.VITE_APP_URL || 'https://app.ottopay.pro'}>
+  <button type="button" class="chat-launch" hidden aria-label="Ask Otto, the OttoPay assistant">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>
+    Ask Otto
+  </button>
+
+  <div class="chat-panel" role="dialog" aria-label="Chat with Otto, the OttoPay assistant" hidden>
+    <div class="chat-head">
+      <img src="/img/otto.png" alt="" width="54" height="28" />
+      <div class="chat-title">
+        <p><strong>Ask Otto</strong></p>
+        <p>AI assistant for OttoPay questions</p>
+      </div>
+      <button type="button" class="icon-btn chat-new" aria-label="Start a new chat" title="New chat" hidden>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+      <button type="button" class="icon-btn chat-close" aria-label="Close chat">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="chat-list" aria-live="polite"></div>
+
+    <form class="chat-form">
+      <div class="chat-input-row">
+        <textarea rows="1" maxlength="800" placeholder="Type your question…" aria-label="Your question"></textarea>
+        <button type="submit" class="chat-send" aria-label="Send" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </div>
+      <button type="button" class="chat-followup">Have someone from OttoPay follow up</button>
+      <p class="chat-fine">
+        AI answers can be wrong. Check <a href="/pricing">Pricing</a> or email <a href="mailto:support@ottopay.pro">support@ottopay.pro</a>. Don't share card or account details here.
+      </p>
+    </form>
+  </div>
+</div>
+
+<script>
+  import {
+    MAX_MESSAGE_CHARS,
+    fetchChatEnabled,
+    leadMessage,
+    leadProblem,
+    loadMessages,
+    safeHref,
+    saveMessages,
+    sendChat,
+    showsChat,
+    splitFollowUp,
+    splitName,
+    track,
+    type ChatMessage,
+  } from './chatClient';
+  import { submitLead } from '../../lib/leads';
+
+  const STARTERS = ['What does Pro cost?', 'Does OttoPay take a cut of card payments?', 'Can my crew use it too?', 'How do estimates work?'];
+  const GREETING = "Hi, I'm Otto. Ask me anything about OttoPay: plans, getting paid, estimates, or whether it fits your business.";
+
+  const root = document.getElementById('site-chat');
+  const page = location.pathname.replace(/\.html$/, '') || '/';
+
+  if (root && showsChat(page)) {
+    const appUrl = root.dataset.appUrl || 'https://app.ottopay.pro';
+    const launch = root.querySelector<HTMLButtonElement>('.chat-launch')!;
+    const panel = root.querySelector<HTMLDivElement>('.chat-panel')!;
+    const list = root.querySelector<HTMLDivElement>('.chat-list')!;
+    const form = root.querySelector<HTMLFormElement>('.chat-form')!;
+    const input = form.querySelector<HTMLTextAreaElement>('textarea')!;
+    const send = form.querySelector<HTMLButtonElement>('.chat-send')!;
+    const followBtn = form.querySelector<HTMLButtonElement>('.chat-followup')!;
+    const newBtn = root.querySelector<HTMLButtonElement>('.chat-new')!;
+    const closeBtn = root.querySelector<HTMLButtonElement>('.chat-close')!;
+
+    let messages: ChatMessage[] = loadMessages();
+    let busy = false;
+    let error: string | null = null;
+    let leadOpen = false;
+    let leadSent = false;
+    let controller: AbortController | null = null;
+    let renderMd: ((md: string) => string) | null = null;
+
+    // Answers are markdown. The renderer loads only when the chat opens, shows no raw HTML or
+    // images, and keeps only links to this site, the app and the support address.
+    async function loadRenderer() {
+      if (renderMd) return;
+      const { Marked } = await import('marked');
+      const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const md = new Marked({
+        gfm: true,
+        breaks: true,
+        renderer: {
+          html: ({ text }) => esc(text),
+          image: () => '',
+          link({ href, tokens }) {
+            const text = this.parser.parseInline(tokens);
+            const link = safeHref(href, appUrl);
+            return link ? `<a href="${esc(link.href)}">${text}</a>` : text;
+          },
+        },
+      });
+      renderMd = (s: string) => md.parse(s, { async: false }) as string;
+    }
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string) => {
+      const n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text !== undefined) n.textContent = text;
+      return n;
+    };
+
+    function bubble(role: 'user' | 'assistant', content: string, typing = false) {
+      const row = el('div', `msg ${role}`);
+      const b = el('div', 'bubble');
+      if (typing) {
+        b.setAttribute('aria-label', 'Otto is typing');
+        b.append(el('span', 'dot'), el('span', 'dot'), el('span', 'dot'));
+      } else if (role === 'assistant') {
+        const text = splitFollowUp(content).text;
+        if (renderMd) b.innerHTML = renderMd(text);
+        else b.textContent = text;
+      } else {
+        b.textContent = content;
+      }
+      row.append(b);
+      return row;
+    }
+
+    function leadForm() {
+      const f = el('form', 'lead');
+      f.setAttribute('aria-label', 'Ask OttoPay to follow up');
+      f.append(el('p', 'lead-title', 'Have someone follow up'));
+      const name = el('input');
+      Object.assign(name, { placeholder: 'Your name', autocomplete: 'name', maxLength: 100 });
+      name.setAttribute('aria-label', 'Your name');
+      const email = el('input');
+      Object.assign(email, { type: 'email', placeholder: 'Email', autocomplete: 'email', maxLength: 254 });
+      email.setAttribute('aria-label', 'Email');
+      const note = el('textarea');
+      Object.assign(note, { rows: 2, placeholder: 'Anything we should know? (optional)', maxLength: 1000 });
+      note.setAttribute('aria-label', 'Note (optional)');
+      const problem = el('p', 'lead-problem');
+      const actions = el('div', 'lead-actions');
+      const sendLead = el('button', 'lead-send', 'Send');
+      sendLead.type = 'submit';
+      const cancel = el('button', 'lead-cancel', 'Not now');
+      cancel.type = 'button';
+      actions.append(sendLead, cancel);
+      const fine = el('p', 'lead-fine', "We'll include your questions from this chat so we know what you asked.");
+      f.append(name, email, note, problem, actions, fine);
+      cancel.addEventListener('click', () => {
+        leadOpen = false;
+        render();
+      });
+      f.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const lead = { name: name.value, email: email.value, note: note.value };
+        const issue = leadProblem(lead);
+        if (issue) {
+          problem.textContent = issue;
+          return;
+        }
+        sendLead.disabled = true;
+        sendLead.textContent = 'Sending…';
+        problem.textContent = '';
+        try {
+          const { first, last } = splitName(lead.name);
+          await submitLead(
+            { first_name: first, last_name: last, email: lead.email.trim(), topic: 'chat', trade: null, message: leadMessage(lead, messages, page) },
+            `[Chat lead] ${lead.name.trim()}`,
+          );
+          leadSent = true;
+          leadOpen = false;
+          track('site_chat_lead');
+          render();
+        } catch (err) {
+          problem.textContent = (err as Error).message;
+          sendLead.disabled = false;
+          sendLead.textContent = 'Send';
+        }
+      });
+      setTimeout(() => name.focus(), 0);
+      return f;
+    }
+
+    function render() {
+      list.replaceChildren(bubble('assistant', GREETING));
+      if (messages.length === 0) {
+        const starters = el('div', 'starters');
+        for (const q of STARTERS) {
+          const b = el('button', 'starter', q);
+          b.type = 'button';
+          b.addEventListener('click', () => void ask(q));
+          starters.append(b);
+        }
+        list.append(starters);
+      }
+      messages.forEach((m, i) => list.append(bubble(m.role, m.content, busy && i === messages.length - 1 && !m.content)));
+      if (leadOpen && !leadSent) list.append(leadForm());
+      if (leadSent) list.append(el('p', 'note ok', 'Thanks! The OttoPay team will email you, usually within a few hours on business days.'));
+      if (error) list.append(el('p', 'note err', error));
+      newBtn.hidden = messages.length === 0;
+      followBtn.hidden = leadOpen || leadSent;
+      send.disabled = busy || !input.value.trim();
+      list.scrollTop = list.scrollHeight;
+    }
+
+    async function ask(question: string) {
+      const text = question.trim().slice(0, MAX_MESSAGE_CHARS);
+      if (!text || busy) return;
+      const earlier = messages.map((m) => (m.role === 'assistant' ? { ...m, content: splitFollowUp(m.content).text } : m));
+      const history: ChatMessage[] = [...earlier, { role: 'user', content: text }];
+      messages = [...history, { role: 'assistant', content: '' }];
+      input.value = '';
+      error = null;
+      busy = true;
+      render();
+      track('site_chat_message');
+      controller = new AbortController();
+      try {
+        const answer = await sendChat(
+          history,
+          page,
+          (soFar) => {
+            messages = [...history, { role: 'assistant', content: soFar }];
+            render();
+          },
+          controller.signal,
+        );
+        if (splitFollowUp(answer).offer && !leadSent) leadOpen = true;
+      } catch (e) {
+        if ((e as Error)?.name === 'AbortError') return;
+        messages = history.slice(0, -1);
+        input.value = text;
+        error = (e as Error)?.message || 'Sorry, something went wrong. Please try again.';
+      } finally {
+        busy = false;
+        controller = null;
+        saveMessages(messages);
+        render();
+        input.focus();
+      }
+    }
+
+    const open = async () => {
+      await loadRenderer().catch(() => undefined);
+      panel.hidden = false;
+      launch.hidden = true;
+      render();
+      input.focus();
+      track('site_chat_open');
+    };
+    const close = () => {
+      controller?.abort();
+      panel.hidden = true;
+      launch.hidden = false;
+      launch.focus();
+    };
+
+    launch.addEventListener('click', () => void open());
+    closeBtn.addEventListener('click', close);
+    newBtn.addEventListener('click', () => {
+      controller?.abort();
+      messages = [];
+      leadOpen = false;
+      error = null;
+      input.value = '';
+      saveMessages(messages);
+      render();
+      input.focus();
+    });
+    followBtn.addEventListener('click', () => {
+      leadOpen = true;
+      render();
+    });
+    panel.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') close();
+    });
+    input.addEventListener('input', () => {
+      send.disabled = busy || !input.value.trim();
+      input.style.height = 'auto';
+      input.style.height = `${Math.min(input.scrollHeight, 112)}px`;
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        void ask(input.value);
+      }
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      void ask(input.value);
+    });
+
+    // Wait a moment so the chat never slows the page's first paint.
+    setTimeout(() => {
+      fetchChatEnabled().then((on) => {
+        if (!on) return;
+        launch.hidden = false;
+        if (sessionStorage.getItem('ottopay_site_chat_open') === '1') void open();
+      });
+    }, 1500);
+    window.addEventListener('pagehide', () => {
+      try {
+        sessionStorage.setItem('ottopay_site_chat_open', panel.hidden ? '0' : '1');
+      } catch {
+        /* storage can be off in private windows */
+      }
+    });
+  }
+</script>
+
+<style>
+  .site-chat [hidden] {
+    display: none !important;
+  }
+  .chat-launch {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 60;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--brand);
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 24px rgb(15 122 102 / 0.3);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .chat-launch:hover {
+    transform: translateY(-2px);
+  }
+  .chat-panel {
+    position: fixed;
+    z-index: 60;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: min(620px, calc(100dvh - 16px));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    box-shadow: 0 24px 60px rgb(21 32 28 / 0.25);
+  }
+  @media (min-width: 640px) {
+    .chat-panel {
+      left: auto;
+      right: 16px;
+      bottom: 16px;
+      width: 380px;
+    }
+  }
+  .chat-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 12px 12px 16px;
+    background: var(--brand);
+    color: var(--white);
+  }
+  .chat-head img {
+    width: 46px;
+    height: auto;
+  }
+  .chat-title {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.2;
+  }
+  .chat-title p {
+    margin: 0;
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  .chat-title strong {
+    font-size: 0.95rem;
+    opacity: 1;
+  }
+  .icon-btn {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .icon-btn:hover {
+    background: rgb(255 255 255 / 0.15);
+  }
+  .chat-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .chat-list :global(.msg) {
+    display: flex;
+  }
+  .chat-list :global(.msg.user) {
+    justify-content: flex-end;
+  }
+  .chat-list :global(.bubble) {
+    max-width: 88%;
+    padding: 9px 13px;
+    border-radius: 16px;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .chat-list :global(.msg.user .bubble) {
+    background: var(--brand);
+    color: var(--white);
+    border-bottom-right-radius: 5px;
+    white-space: pre-wrap;
+  }
+  .chat-list :global(.msg.assistant .bubble) {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-bottom-left-radius: 5px;
+  }
+  .chat-list :global(.bubble p),
+  .chat-list :global(.bubble ul),
+  .chat-list :global(.bubble ol) {
+    margin: 0 0 0.5em;
+  }
+  .chat-list :global(.bubble > :last-child) {
+    margin-bottom: 0;
+  }
+  .chat-list :global(.bubble ul),
+  .chat-list :global(.bubble ol) {
+    padding-left: 1.2em;
+  }
+  .chat-list :global(.dot) {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin: 4px 2px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    animation: chat-bounce 1s infinite;
+  }
+  .chat-list :global(.dot:nth-child(2)) {
+    animation-delay: 0.12s;
+  }
+  .chat-list :global(.dot:nth-child(3)) {
+    animation-delay: 0.24s;
+  }
+  @keyframes chat-bounce {
+    0%,
+    80%,
+    100% {
+      transform: translateY(0);
+    }
+    40% {
+      transform: translateY(-4px);
+    }
+  }
+  .chat-list :global(.starters) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chat-list :global(.starter) {
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--mint-2);
+    background: var(--mint);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+  }
+  .chat-list :global(.starter:hover) {
+    border-color: var(--brand);
+  }
+  .chat-list :global(.note) {
+    margin: 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+  }
+  .chat-list :global(.note.ok) {
+    background: var(--mint);
+  }
+  .chat-list :global(.note.err) {
+    background: #fbe9e7;
+    color: #8a2a1b;
+  }
+  .chat-list :global(.lead) {
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--mint-2);
+    background: var(--mint);
+    border-radius: 14px;
+  }
+  .chat-list :global(.lead-title) {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .chat-list :global(.lead input),
+  .chat-list :global(.lead textarea) {
+    font: inherit;
+    font-size: 16px;
+    padding: 8px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--white);
+    resize: none;
+  }
+  .chat-list :global(.lead-problem) {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #8a2a1b;
+  }
+  .chat-list :global(.lead-problem:empty) {
+    display: none;
+  }
+  .chat-list :global(.lead-actions) {
+    display: flex;
+    gap: 8px;
+  }
+  .chat-list :global(.lead-send),
+  .chat-list :global(.lead-cancel) {
+    font: inherit;
+    font-size: 0.88rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 0;
+    cursor: pointer;
+  }
+  .chat-list :global(.lead-send) {
+    background: var(--brand);
+    color: var(--white);
+    font-weight: 600;
+  }
+  .chat-list :global(.lead-cancel) {
+    background: transparent;
+    color: var(--ink-2);
+  }
+  .chat-list :global(.lead-fine) {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--ink-2);
+  }
+  .chat-form {
+    border-top: 1px solid var(--line);
+    padding: 12px 12px 8px;
+    background: var(--white);
+  }
+  .chat-input-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  .chat-input-row textarea {
+    flex: 1;
+    min-height: 42px;
+    max-height: 112px;
+    resize: none;
+    font: inherit;
+    font-size: 16px;
+    padding: 9px 12px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .chat-send {
+    width: 42px;
+    height: 42px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 12px;
+    background: var(--brand);
+    color: var(--white);
+    cursor: pointer;
+  }
+  .chat-send:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .chat-followup {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--brand-deep);
+    cursor: pointer;
+  }
+  .chat-followup:hover {
+    text-decoration: underline;
+  }
+  .chat-fine {
+    margin: 4px 0 0;
+    max-width: none;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 1.4;
+    color: var(--ink-3);
+  }
+</style>

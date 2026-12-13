@@ -1,0 +1,78 @@
+---
+// The SEO pages (comparisons, trade guides, local pages, feature deep dives and free tools)
+// from the content_pages table, each at its own url_path.
+import Base from '../layouts/Base.astro';
+import Article from '../components/Article.astro';
+import { getContentPages, pageKind, plainTitle, formatDate, type ContentPage, imageSrc } from '../lib/content';
+import { renderMarkdown, summary } from '../lib/markdown';
+import { articleLd, authorName, breadcrumbLd, canonicalFor, faqLd, storedLd } from '../lib/seo';
+
+export async function getStaticPaths() {
+  const pages = await getContentPages();
+  return pages.map((page) => ({ params: { path: page.url_path.slice(1) }, props: { page, all: pages } }));
+}
+
+const { page, all } = Astro.props as { page: ContentPage; all: ContentPage[] };
+const body = renderMarkdown(page.body_markdown);
+const heading = body.heading || plainTitle(page.title);
+const description = page.meta_description || page.excerpt || summary(body.text);
+const canonical = canonicalFor(page.canonical_url, page.url_path);
+const image = page.og_image_url || page.hero_image_url;
+const kind = pageKind(page);
+
+// Breadcrumbs follow the path: /hvac/austin -> Home > HVAC guide > Austin page.
+const crumbs = [{ name: 'Home', path: '' }];
+const parentPath = page.url_path.split('/').slice(0, -1).join('/');
+const parent = parentPath ? all.find((p) => p.url_path === parentPath) : undefined;
+if (parent) crumbs.push({ name: plainTitle(parent.title), path: parent.url_path });
+else crumbs.push({ name: 'Guides', path: '/guides' });
+crumbs.push({ name: heading, path: page.url_path });
+
+const jsonLd = storedLd(page.structured_data) ?? [
+  articleLd({
+    headline: heading,
+    description,
+    url: canonical,
+    image,
+    author: authorName(page.author_name),
+    published: page.published_at,
+    modified: page.updated_at,
+  }),
+  ...(body.faqs.length ? [faqLd(body.faqs)] : []),
+  breadcrumbLd(crumbs),
+];
+
+// Related reading: the parent guide, pages for the same trade, then other pages of the same kind.
+const score = (p: ContentPage) =>
+  (p.url_path === parentPath ? 100 : 0) +
+  (page.trade && p.trade === page.trade ? 10 : 0) +
+  (p.url_path.startsWith(`${page.url_path}/`) ? 8 : 0) +
+  (pageKind(p) === kind ? 3 : 0);
+const related = all
+  .filter((p) => p.url_path !== page.url_path)
+  .map((p) => ({ p, s: score(p) }))
+  .filter(({ s }) => s > 0)
+  .sort((a, b) => b.s - a.s || a.p.url_path.localeCompare(b.p.url_path))
+  .slice(0, 5)
+  .map(({ p }) => ({ href: p.url_path, label: plainTitle(p.title), note: pageKind(p) }));
+---
+
+<Base
+  title={page.meta_title || page.og_title || page.title}
+  description={description}
+  canonical={canonical}
+  ogType="article"
+  ogImage={imageSrc(image, 1200) || undefined}
+  jsonLd={jsonLd}
+>
+  <Article
+    kind={kind}
+    kindHref={parent ? parent.url_path : '/guides'}
+    heading={heading}
+    author={authorName(page.author_name)}
+    date={formatDate(page.updated_at || page.published_at)}
+    heroImage={page.hero_image_url}
+    html={body.html}
+    related={related}
+  />
+</Base>
