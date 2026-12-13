@@ -82,6 +82,7 @@
     let error: string | null = null;
     let leadOpen = false;
     let leadSent = false;
+    let leadFormEl: HTMLFormElement | null = null;
     let controller: AbortController | null = null;
     let renderMd: ((md: string) => string) | null = null;
 
@@ -189,6 +190,11 @@
     }
 
     function render() {
+      // Keep one follow-up form while it's open, so streaming updates don't wipe what the
+      // visitor has typed or pull focus away from the field they're in.
+      const active = document.activeElement as HTMLInputElement | HTMLTextAreaElement | null;
+      const typingInForm = !!(leadFormEl && active && leadFormEl.contains(active));
+      const caret = typingInForm ? [active!.selectionStart, active!.selectionEnd] : null;
       list.replaceChildren(bubble('assistant', GREETING));
       if (messages.length === 0) {
         const starters = el('div', 'starters');
@@ -201,7 +207,20 @@
         list.append(starters);
       }
       messages.forEach((m, i) => list.append(bubble(m.role, m.content, busy && i === messages.length - 1 && !m.content)));
-      if (leadOpen && !leadSent) list.append(leadForm());
+      if (leadOpen && !leadSent) {
+        leadFormEl ??= leadForm();
+        list.append(leadFormEl);
+        if (typingInForm && caret) {
+          active!.focus();
+          try {
+            active!.setSelectionRange(caret[0], caret[1]);
+          } catch {
+            // Email inputs don't support selection ranges; focus alone is enough there.
+          }
+        }
+      } else {
+        leadFormEl = null;
+      }
       if (leadSent) list.append(el('p', 'note ok', 'Thanks! The OttoPay team will email you, usually within a few hours on business days.'));
       if (error) list.append(el('p', 'note err', error));
       newBtn.hidden = messages.length === 0;
@@ -242,8 +261,9 @@
         busy = false;
         controller = null;
         saveMessages(messages);
+        const inLead = !!(leadFormEl && leadFormEl.contains(document.activeElement));
         render();
-        input.focus();
+        if (!inLead) input.focus();
       }
     }
 
