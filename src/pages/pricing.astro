@@ -24,7 +24,7 @@ const rows: { group: string; items: { label: string; free: Cell; pro: Cell; team
       { label: 'Card and ACH payments through your own Stripe account', free: false, pro: true, team: true },
       { label: 'Pay-by-link on every invoice', free: false, pro: true, team: true },
       { label: 'Charge a card on-site', free: false, pro: true, team: true },
-      { label: 'Add a processing charge so the customer covers the card fee', free: false, pro: true, team: true },
+      { label: 'Build card costs into your prices so the customer covers them', free: false, pro: true, team: true },
       { label: 'Partial payments and deposits', free: true, pro: true, team: true },
       { label: 'Branded receipt sent on payment', free: false, pro: true, team: true },
       { label: 'Automated payment reminders', free: false, pro: true, team: true },
@@ -144,8 +144,8 @@ const rows: { group: string; items: { label: string; free: Cell; pro: Cell; team
         <li>
           <Icon name="calculator" />
           <div>
-            <strong>Let the customer cover the card fee</strong>
-            <p>Turn on the card fee and card payments carry a separate charge of up to 3%. Cash, check and bank transfer stay at the invoice total. Some states limit surcharges, so check yours.</p>
+            <strong>Let the customer cover card costs</strong>
+            <p>Turn it on and your line prices go up by up to 3% to cover card processing. It's built into each price, never added as a separate fee line. Some states have rules on card pricing, so check yours.</p>
           </div>
         </li>
         <li>
@@ -217,7 +217,7 @@ const rows: { group: string; items: { label: string; free: Cell; pro: Cell; team
         </details>
         <details>
           <summary>What does Stripe charge?</summary>
-          <p>Stripe's standard rate, 2.9% + 30¢ for most US cards, paid to Stripe, not to us. On Pro and Team you can add a card fee of up to 3% so the customer covers it.</p>
+          <p>Stripe's standard rate, 2.9% + 30¢ for most US cards, paid to Stripe, not to us. On Pro and Team you can build up to 3% into your prices so the customer covers it.</p>
         </details>
         <details>
           <summary>Can my customers pay over time?</summary>
