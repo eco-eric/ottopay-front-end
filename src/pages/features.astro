@@ -1,169 +1,105 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-
-const groups = [
-  {
-    id: 'invoicing',
-    short: 'Invoicing',
-    title: 'Invoicing that fits in the time it takes to pack the truck',
-    intro: 'Saved services, a parts catalog with your markup, your branding and terms. The invoice is built before the customer closes the door.',
-    items: [
-      { icon: 'zap', h: 'Saved services', p: 'Load your common jobs with your prices once. One tap adds them to any invoice or estimate.' },
-      { icon: 'wrench', h: 'Parts with markup', p: 'Keep cost and sell price on every part. Add it and the margin is already in the number.' },
-      { icon: 'camera', h: 'Photos on the PDF', p: 'Before-and-after shots go on the invoice itself. The customer sees the work; you have the record.' },
-      { icon: 'send', h: 'Text or email', p: 'Send from the phone. The customer gets a link that opens on theirs, with a pay button at the bottom.' },
-      { icon: 'clock', h: 'Late charges that apply themselves', p: 'Set a flat fee or a percentage and a grace period. OttoPay adds it when the time comes.' },
-      { icon: 'shield', h: 'Your warranty on every job', p: 'Your service warranty attaches to each completed invoice without you remembering to add it.' },
-    ],
-  },
-  {
-    id: 'estimates',
-    short: 'Estimates',
-    title: 'Estimates the customer accepts from their kitchen',
-    intro: 'Send it from the driveway. They open it on their phone, read the line items and accept with their name and a timestamp.',
-    items: [
-      { icon: 'file', h: 'Online acceptance', p: 'No printing, no signing, no "I\'ll call you back." Accepted or declined, with the time it happened.' },
-      { icon: 'zap', h: 'One tap to invoice', p: 'An accepted estimate becomes the invoice with every line, note and term carried over.' },
-      { icon: 'clock', h: 'Expiration dates', p: 'Prices move. Give estimates a shelf life and they mark themselves expired.' },
-      { icon: 'sparkles', h: 'Built by Otto AI', p: 'Describe the job in plain words. Otto drafts the estimate with line items and prices from your catalog.' },
-    ],
-  },
-  {
-    id: 'payments',
-    short: 'Payments',
-    title: 'Paid from the invoice, into your own Stripe account',
-    intro: 'Card, ACH, cash, check. Every payment lands on the customer record, and online payments go straight to a Stripe account that belongs to you.',
-    items: [
-      { icon: 'card', h: 'Pay-by-link', p: 'Every invoice has a link. The customer taps, enters a card, and the money is on its way to your bank.' },
-      { icon: 'banknote', h: 'Charge on-site', p: 'Standing in the driveway? Take the card right there and send the receipt before you leave.' },
-      { icon: 'calculator', h: 'Customer covers card costs', p: 'Turn it on and line prices go up by up to 3% to cover card processing. It is built into the prices, never a separate fee line.' },
-      { icon: 'receipt', h: 'Partial payments and deposits', p: 'Half now, half at completion. OttoPay tracks what\'s paid and what\'s left.' },
-      { icon: 'bell', h: 'Receipts and reminders', p: 'A branded receipt goes out the moment payment clears. Reminders go before and after the due date, inside business hours.' },
-      { icon: 'home', h: 'Financing on big jobs', p: 'When your Stripe account qualifies, offer Klarna, Affirm and Afterpay on the invoice. You\'re paid in full up front.' },
-    ],
-  },
-  {
-    id: 'field',
-    short: 'In the field',
-    title: 'Built for attics, crawlspaces and the back of the truck',
-    intro: 'A phone-first app that keeps working where the signal doesn\'t.',
-    items: [
-      { icon: 'wifi-off', h: 'Full offline mode', p: 'Create and edit with zero bars. Everything saves on the phone and syncs the moment you\'re back in range.' },
-      { icon: 'phone', h: 'One-handed', p: 'Big targets and short flows, because the other hand is holding a flashlight.' },
-      { icon: 'camera', h: 'Camera built in', p: 'Model plates, serial numbers, finished work. Shoot it from inside the app and it goes where it belongs.' },
-      { icon: 'download', h: 'Install from the browser', p: 'Add OttoPay to your home screen and it runs full-screen like a native app. Dedicated iOS and Android apps are in the works.' },
-    ],
-  },
-  {
-    id: 'customers',
-    short: 'Customers',
-    title: 'Know what\'s on the roof before you knock',
-    intro: 'Every address keeps its equipment, its history and every message you\'ve sent.',
-    items: [
-      { icon: 'users', h: 'Customer records', p: 'Name, phones, emails, addresses, every invoice and estimate. Searchable in seconds.' },
-      { icon: 'wrench', h: 'Equipment per address', p: 'Brand, model, serial, capacity, install date, warranty expiration, on every unit you touch.' },
-      { icon: 'home', h: 'Landlords and tenants', p: 'Several contacts and addresses on one record, so the property manager and the tenant both get the right thing.' },
-      { icon: 'message', h: 'Communication log', p: 'Every text, email and payment stored on the customer, so "I never got it" is a two-second lookup.' },
-    ],
-  },
-  {
-    id: 'ai',
-    short: 'Otto AI',
-    title: 'Otto AI, the crew member who likes paperwork',
-    intro: 'Ten tries on Free, unlimited on Pro and Team. Otto does the typing; you check it and send.',
-    items: [
-      { icon: 'sparkles', h: 'Plain words to line items', p: '"Replaced the condenser fan motor and capacitor, recharged 2 lbs R-410A." Otto writes the invoice lines.' },
-      { icon: 'receipt', h: 'Receipt scanner', p: 'Photograph the supply-house receipt. Otto reads the vendor, date and amount and logs the expense to the job.' },
-      { icon: 'camera', h: 'Photo to catalog item', p: 'Snap a part and Otto creates the catalog entry with a name, description and suggested price.' },
-      { icon: 'chart', h: 'Daily status', p: 'Open invoices, overdue accounts, what needs a reminder today, in one short summary each morning.' },
-    ],
-  },
-  {
-    id: 'business',
-    short: 'Reports and team',
-    title: 'Numbers without a spreadsheet',
-    intro: 'Enough reporting to run the business and hand your accountant what they need, and no more.',
-    items: [
-      { icon: 'chart', h: 'Revenue and payment reports', p: 'By week, month or quarter, split by payment method.' },
-      { icon: 'receipt', h: 'Tax collected', p: 'Sales tax by period, ready to file.' },
-      { icon: 'calculator', h: 'Expenses by category', p: 'Fuel, materials, subs, permits, tagged to the job or customer.' },
-      { icon: 'download', h: 'CSV export', p: 'Invoices, payments, customers and expenses, for QuickBooks or whatever your accountant uses.' },
-      { icon: 'link', h: 'WorkEdge Pro sync', p: 'Jobs, photos and notes from WorkEdge Pro land on the invoice without re-typing.' },
-      { icon: 'users', h: 'Users', p: 'Two on Pro, ten on Team, $5 a month for each one after that. Everyone invoices from their own phone; the money and the reports stay in one place.' },
-    ],
-  },
-];
 ---
 
 <Base
-  title="OttoPay Features — Invoices, estimates, payments and Otto AI"
-  description="Everything a small contractor needs to bill and get paid from the field: invoices in under a minute, online estimates, card payments through your own Stripe account, offline mode, equipment tracking and Otto AI."
+  title="OttoPay Features: invoices, payments, receipts, books and Otto AI"
+  description="Everything a small trade shop needs to bill and get paid from the field: invoices in under a minute, estimates, card payments to your own Stripe account, receipt capture, full books, crew permissions and Otto AI."
 >
-  <section class="section-tight">
-    <div class="container">
-      <div class="section-head">
-        <h1>What's in the toolbox</h1>
-        <p class="lede">Everything a small shop needs to bill and get paid, and nothing an office needs. Built for a phone in a work glove.</p>
-      </div>
-      <nav class="jump" aria-label="On this page">
-        {groups.map((g) => <a href={`#${g.id}`}>{g.short}</a>)}
-      </nav>
-    </div>
-  </section>
-
-  {groups.map((g, i) => (
-    <section class:list={['section', { dark: i % 2 === 1 }]} id={g.id}>
-      <div class="container">
-        <div class="section-head">
-          <h2>{g.title}</h2>
-          <p class="lede">{g.intro}</p>
-        </div>
-        <div class="feature-grid">
-          {g.items.map((it) => (
-            <div class="feature">
-              <Icon name={it.icon} />
-              <h3>{it.h}</h3>
-              <p>{it.p}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  ))}
-
-  <section class="section mint">
-    <div class="container">
-      <h2>Free gets you off paper. Pro gets you paid.</h2>
-      <p class="lede" style="margin-top:16px">Compare what's in each plan, or just start on Free and upgrade from the truck when you want the pay button.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="/pricing">See plans</a>
-        <a class="btn btn-secondary" href="https://app.ottopay.pro/auth?mode=signup">Start free</a>
-      </div>
-    </div>
-  </section>
+<!-- PAGE HERO -->
+<section style="background: #F3F6F4; border-bottom: 1px solid #DDE3E0">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 72px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">FEATURES</div>
+<h1 class="h" style="font-size: clamp(42px, 5.6vw, 72px); margin-top: 16px; max-width: 980px">Everything a small shop needs to get paid. Nothing an office needs.</h1>
+<p style="font-size: 20px; line-height: 1.55; color: #45524D; margin: 24px 0 0; max-width: 640px">Six jobs, one app. Every feature below works on a phone in the field first.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px">
+<a href="#bill" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Estimates and invoices</a>
+<a href="#paid" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Getting paid</a>
+<a href="#receipts" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Receipts</a>
+<a href="#books" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Books</a>
+<a href="#crew" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Crew</a>
+<a href="#otto" class="btn" style="min-height: 44px; font-size: 15px; background: #fff; border: 1px solid #C9D2CE; color: #0F1714">Otto AI</a>
+</div>
+</div>
+</section>
+<section id="bill" style="background: #ffffff; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">ESTIMATES AND INVOICES</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">Bill it before you back out of the driveway.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Saved services and parts with your prices, so most invoices are a few taps.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Invoices in under a minute</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Pick from your price book, adjust, send. Your logo, your terms, tax filled in.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Estimates that close</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">The customer reads and accepts on their phone. One tap turns it into the invoice.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Deposits and retainage</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Take a deposit up front, hold retainage on bigger jobs and track what is left.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Equipment on every customer</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Brand, model, serial, install date and warranty, so you know what is on the roof before you go.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">PDF and text or email</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Send by text or email, or hand over a clean PDF. English and Spanish app screens.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Customer history</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Every job, invoice and payment for a customer on one screen.</p></div></div>
+</div>
+</section>
+<section id="paid" style="background: #F7F9F8; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">GETTING PAID</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">Money goes to your account. Not ours.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Connect your own Stripe account. OttoPay never holds your money and never takes a percentage.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Pay by link</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Card and bank transfer from the invoice. The customer pays in a few taps, no login.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Cash and checks too</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Record any payment so the customer balance is always right.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Reminders that do the nagging</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Texts and emails before and after the due date, sent during business hours.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Optional card cost in your prices</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Turn it on and your prices rise about 3% to cover card processing. Never a separate line on the invoice.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Partial payments</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Split a bill across payments and see what is still owed.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Financing through Stripe</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">If your Stripe account qualifies for pay-later options, customers can use them on bigger tickets.</p></div></div>
+</div>
+</section>
+<section id="receipts" style="background: #ffffff; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">RECEIPTS AND EXPENSES</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">The shoebox, retired.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">On every plan, free included. Snap it at the counter and it is filed before you are back in the truck.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Snap a receipt</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Use the camera or upload a photo or PDF. The picture stays with the expense.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Otto reads it</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Vendor, date, total and category filled in for you to check.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">File it to a job</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Tie materials to the job so you see what each job really made.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Which card paid</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Mark the account or card it came from, so the bank match is easy later.</p></div></div>
+</div>
+</section>
+<section id="books" style="background: #F7F9F8; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">BOOKS · PRO AND TEAM</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">Your books, kept while you work.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">A real double-entry ledger sits behind every invoice, payment and receipt. Built so you can leave the separate accounting app.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Posts itself</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Invoices, payments and expenses land in the ledger on their own.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Bank statement matching</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Import a statement and match each line to what is already in OttoPay.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Profit and loss, balance sheet</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Plus who owes you and who you owe, any date range.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Bills you owe</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Enter supplier bills, see what is due and record what you paid.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Bookkeeper login</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Invite your bookkeeper with access to the books and nothing else.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">More than one company</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Run several businesses from one login and switch between them.</p></div></div>
+</div>
+</section>
+<section id="crew" style="background: #ffffff; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">CREW</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">Add the crew. Decide what each one sees.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Pro includes 2 users, Team includes 10. Each extra person is $5 a month.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Per-person permissions</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Switch invoices, payments, reports, books and deletes on or off for each person.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Techs snap their own receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Field techs log expenses for their jobs without seeing company money.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Locked where it counts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Sensitive permissions are enforced by the database, not just hidden on screen.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">One set of books</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Every person’s work lands in the same ledger.</p></div></div>
+</div>
+</section>
+<section id="otto" style="background: #F7F9F8; border-top: 1px solid #DDE3E0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; padding-top: 80px; padding-bottom: 80px">
+<div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">OTTO AI · PRO AND TEAM</div>
+<h2 class="h" style="font-size: 40px; margin-top: 12px">The office help that fits in your pocket.</h2>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Free accounts get 10 tries to see what Otto can do.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Describe the job, get the lines</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">“Swapped a 3-ton condenser, 4 lb of 410A” becomes priced line items.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Reads receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Fills in the vendor, date and total from a photo.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Drafts the follow-up</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">A polite reminder for the invoice that is two weeks late.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Knows your numbers</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Ask how the month went or which customers owe you.</p></div></div>
+</div>
+</section>
+<!-- WORKS ANYWHERE -->
+<section style="border-top: 1px solid #DDE3E0">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 80px">
+<h2 class="h" style="font-size: 40px; max-width: 760px">Works where you work.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 36px">
+<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">OFFLINE</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Zero bars, no problem</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Attics and crawlspaces too. It saves on the phone and syncs when you are back in range.</p></div>
+<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">ANDROID</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">An app for your home screen</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Coming soon to Google Play. On iPhone, add OttoPay to your home screen from the browser.</p></div>
+<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">WORKEDGE PRO</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Document it, then bill it</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Photos, notes and equipment from WorkEdge Pro sync straight onto the invoice.</p></div>
+<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">EXPORT</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Your data is yours</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Export to CSV any time on Pro and Team, for your accountant or anything else.</p></div>
+</div>
+</div>
+</section>
+<!-- FINAL CTA -->
+<section style="background: #0B3B37; color: #ffffff">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; padding-top: 88px; padding-bottom: 88px">
+<div style="max-width: 640px"><h2 class="h" style="font-size: clamp(36px, 4.6vw, 60px); color: #ffffff">Send your first invoice tonight.</h2>
+<p style="font-size: 18px; line-height: 1.55; color: #B9DCD6; margin: 16px 0 0">Set up in five minutes. Free plan, no card, and your data is yours to export.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://app.ottopay.pro/auth?mode=signup" class="btn amber" style="min-height: 54px; padding: 0 28px; font-size: 17px">Start free</a><a href="/contact" class="btn on-dark" style="min-height: 54px; padding: 0 28px; font-size: 17px">Talk to a human</a></div>
+</div>
+</section>
 </Base>
-
-<style>
-  .section-head h1 {
-    font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-  }
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .jump a {
-    text-decoration: none;
-    color: var(--ink-2);
-    border: 1px solid var(--line-2);
-    border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 0.95rem;
-    background: var(--white);
-  }
-  .jump a:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-</style>

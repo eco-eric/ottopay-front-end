@@ -2,44 +2,41 @@
 const links = [
   { href: '/features', label: 'Features' },
   { href: '/pricing', label: 'Pricing' },
-  { href: '/why-us', label: 'Why OttoPay' },
-  { href: '/blog', label: 'Blog' },
   { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/blog', label: 'Blog' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
 ---
 
 <header class="nav">
-  <div class="container nav-inner">
+  <nav class="wrap nav-inner" aria-label="Main">
     <a class="brand" href="/" aria-label="OttoPay home">
-      <img src="/img/otto.png" alt="" width="54" height="29" />
-      <span>OttoPay</span>
+      <img src="/img/otto-mark.png" alt="" width="40" height="40" />
+      <span class="h">OttoPay</span>
     </a>
 
-    <nav class="links" aria-label="Main">
+    <div class="links">
       {links.map((l) => (
         <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
       ))}
-    </nav>
+    </div>
 
     <div class="actions">
       <a class="login" href="https://app.ottopay.pro/auth">Log in</a>
-      <a class="btn btn-primary btn-nav" href="https://app.ottopay.pro/auth?mode=signup">Start free</a>
+      <a class="btn amber btn-nav" href="https://app.ottopay.pro/auth?mode=signup">Start free</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
     </div>
-
-    <button class="menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
+  </nav>
 
   <div class="mobile" id="mobile-menu" hidden>
-    <div class="container mobile-inner">
+    <div class="wrap mobile-inner">
       {links.map((l) => (
         <a href={l.href}>{l.label}</a>
       ))}
+      <a href="/contact">Contact</a>
       <a href="https://app.ottopay.pro/auth">Log in</a>
-      <a class="btn btn-primary" href="https://app.ottopay.pro/auth?mode=signup">Start free</a>
     </div>
   </div>
 </header>
@@ -60,102 +57,112 @@ const path = Astro.url.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/'
     position: sticky;
     top: 0;
     z-index: 50;
-    background: color-mix(in srgb, var(--paper) 92%, transparent);
-    backdrop-filter: blur(10px);
+    background: #fff;
     border-bottom: 1px solid var(--line);
   }
   .nav-inner {
     display: flex;
     align-items: center;
-    gap: 28px;
-    min-height: 68px;
+    justify-content: space-between;
+    gap: 16px;
+    height: 72px;
   }
   .brand {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
     text-decoration: none;
     color: var(--ink);
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.35rem;
-    letter-spacing: -0.02em;
   }
   .brand img {
-    height: 28px;
-    width: auto;
+    width: 40px;
+    height: 40px;
+  }
+  .brand span {
+    font-size: 22px;
   }
   .links {
-    display: none;
-    gap: 22px;
-    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 15px;
+    font-weight: 600;
   }
   .links a {
-    color: var(--ink-2);
+    color: var(--ink);
     text-decoration: none;
-    font-weight: 500;
     padding: 6px 0;
     border-bottom: 2px solid transparent;
   }
   .links a:hover,
   .links a[aria-current='page'] {
-    color: var(--ink);
     border-bottom-color: var(--brand);
   }
   .actions {
-    display: none;
-    margin-left: auto;
+    display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 12px;
   }
   .login {
     color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
     text-decoration: none;
-    font-weight: 500;
+    padding: 12px 6px;
+    white-space: nowrap;
   }
   .btn-nav {
-    min-height: 42px;
-    padding: 0 18px;
-    font-size: 0.95rem;
+    min-height: 44px;
+    font-size: 15px;
   }
   .menu-btn {
-    margin-left: auto;
-    background: none;
-    border: 0;
-    padding: 8px;
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line-2);
+    border-radius: 10px;
+    background: #fff;
     color: var(--ink);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
     cursor: pointer;
   }
   .mobile {
     border-top: 1px solid var(--line);
-    background: var(--paper);
+    background: #fff;
   }
   .mobile-inner {
     display: grid;
-    gap: 4px;
-    padding-top: 12px;
-    padding-bottom: 20px;
+    padding-top: 8px;
+    padding-bottom: 16px;
   }
   .mobile-inner a {
     text-decoration: none;
     color: var(--ink);
-    font-size: 1.15rem;
-    font-weight: 500;
-    padding: 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 14px 0;
     border-bottom: 1px solid var(--line);
   }
-  .mobile-inner .btn {
-    margin-top: 12px;
+  .mobile-inner a:last-child {
     border-bottom: 0;
-    font-size: 1.02rem;
   }
-  @media (min-width: 900px) {
-    .links,
-    .actions {
-      display: flex;
+  @media (max-width: 820px) {
+    .links {
+      display: none;
     }
-    .menu-btn,
+    .menu-btn {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 821px) {
     .mobile {
+      display: none;
+    }
+  }
+  @media (max-width: 440px) {
+    .login {
       display: none;
     }
   }

@@ -1,65 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
 ---
 
 <Base
   title="Contact OttoPay"
-  description="Questions about OttoPay, plans, or getting your crew set up? Reach the team in Dallas–Fort Worth."
+  description="Questions about OttoPay plans, moving off another app, or connecting Stripe? Talk to a person who has run a service truck. Based in Dallas–Fort Worth."
 >
-  <section class="section">
-    <div class="container contact">
-      <div>
-        <h1>Talk to a person</h1>
-        <p class="lede" style="margin-top:18px">Questions about a plan, help getting set up, or a feature you wish existed. You'll hear back from someone who has actually run a service truck.</p>
-        <ul class="ways">
-          <li>
-            <Icon name="mail" />
-            <div>
-              <strong>Email</strong>
-              <a href="mailto:support@ottopay.pro">support@ottopay.pro</a>
-            </div>
-          </li>
-          <li>
-            <Icon name="message" />
-            <div>
-              <strong>In the app</strong>
-              <span>Tap Help from any screen and Otto will route it to us.</span>
-            </div>
-          </li>
-          <li>
-            <Icon name="home" />
-            <div>
-              <strong>Where we are</strong>
-              <span>Dallas–Fort Worth, Texas</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <form class="form" id="contact-form">
-        <label>
-          <span>Name</span>
-          <input type="text" name="name" autocomplete="name" required />
-        </label>
-        <label>
-          <span>Email</span>
-          <input type="email" name="email" autocomplete="email" required />
-        </label>
-        <label>
-          <span>Trade</span>
-          <input type="text" name="trade" placeholder="HVAC, plumbing, roofing…" />
-        </label>
-        <label>
-          <span>How can we help?</span>
-          <textarea name="message" rows="5" required></textarea>
-        </label>
-        <button class="btn btn-primary" type="submit">Send message</button>
-        <p class="fineprint">We reply within one business day.</p>
-        <p class="status" id="contact-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
+<!-- CONTACT -->
+<section style="background: #F3F6F4">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; padding-top: 88px; padding-bottom: 104px">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 460px">
+<div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">CONTACT</div>
+<h1 class="h" style="font-size: clamp(42px, 5vw, 64px); margin-top: 16px">Talk to a human who has done the work.</h1>
+<p style="font-size: 19px; line-height: 1.55; color: #45524D; margin: 22px 0 0">Questions about plans, moving off another app, or getting your Stripe account connected. Send a note and a real person writes back.</p>
+<div style="margin-top: 40px; display: flex; flex-direction: column; gap: 0; border-top: 1px solid #C9D2CE">
+<div style="padding: 18px 0; border-bottom: 1px solid #C9D2CE"><div class="m" style="font-size: 12px; color: #6B7772; letter-spacing: 0.06em">EMAIL</div><div style="font-size: 18px; font-weight: 700; margin-top: 4px"><a href="mailto:support@ottopay.pro" style="color: #0F1714">support@ottopay.pro</a></div></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #C9D2CE"><div class="m" style="font-size: 12px; color: #6B7772; letter-spacing: 0.06em">ALREADY A CUSTOMER</div><div style="font-size: 18px; font-weight: 700; margin-top: 4px">Ask Otto inside the app</div></div>
+<div style="padding: 18px 0; border-bottom: 1px solid #C9D2CE"><div class="m" style="font-size: 12px; color: #6B7772; letter-spacing: 0.06em">BASED IN</div><div style="font-size: 18px; font-weight: 700; margin-top: 4px">Dallas–Fort Worth, Texas</div></div>
+</div>
+</div>
+<form id="contact-form" novalidate style="flex: 1 1 480px; min-width: 0; background: #ffffff; border: 1px solid #DDE3E0; border-radius: 20px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; flex: 1 1 220px">Your name<input type="text" name="name" autocomplete="name" required placeholder="Jordan Smith" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; flex: 1 1 220px">Business name<input type="text" name="business" autocomplete="organization" placeholder="Smith Heating &amp; Air" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714"></label>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; flex: 1 1 220px">Email<input type="email" name="email" autocomplete="email" required placeholder="you@yourshop.com" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714"></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600; flex: 1 1 220px">Phone (optional)<input type="tel" name="phone" autocomplete="tel" placeholder="(214) 555-0100" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714"></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">Your trade<select name="trade" style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714"><option>HVAC</option><option>Plumbing</option><option>Electrical</option><option>Roofing</option><option>Remodeling</option><option>Painting</option><option>Landscaping</option><option>Handyman</option><option>Garage doors</option><option>Other</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 15px; font-weight: 600">How can we help?<textarea name="message" rows="5" required placeholder="Tell us about your shop and what you need." style="width: 100%; min-height: 50px; box-sizing: border-box; padding: 12px 14px; border: 1px solid #C9D2CE; border-radius: 10px; font: inherit; font-size: 16px; background: #ffffff; color: #0F1714; min-height: 140px; resize: vertical"></textarea></label>
+<button type="submit" class="btn amber" style="border: 0; font: inherit; font-weight: 700; font-size: 17px; min-height: 54px; cursor: pointer">Send message</button>
+<p style="margin: 0; font-size: 13px; color: #6B7772">We only use your details to answer you.</p>
+<p class="status" id="contact-status" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
 </Base>
 
 <script>
@@ -70,39 +46,37 @@ import Icon from '../components/Icon.astro';
   const status = document.getElementById('contact-status');
   const button = form?.querySelector('button[type="submit"]') as HTMLButtonElement | null;
 
+  function show(text: string, state: 'ok' | 'error' | '') {
+    if (!status) return;
+    status.textContent = text;
+    status.dataset.state = state;
+  }
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const d = new FormData(form);
-    const name = String(d.get('name') ?? '').trim();
-    const email = String(d.get('email') ?? '').trim();
-    const trade = String(d.get('trade') ?? '').trim();
-    const message = String(d.get('message') ?? '').trim();
+    const get = (k: string) => String(d.get(k) ?? '').trim();
+    const name = get('name');
+    const email = get('email');
+    const business = get('business');
+    const phone = get('phone');
+    const trade = get('trade');
+    const message = get('message');
     const problem = leadProblem({ name, email, note: '' }) ?? (message ? null : 'Please add a message.');
-    if (status) status.dataset.state = '';
-    if (problem) {
-      if (status) {
-        status.textContent = problem;
-        status.dataset.state = 'error';
-      }
-      return;
-    }
+    if (problem) return show(problem, 'error');
+    show('', '');
     if (button) button.disabled = true;
     try {
       const { first, last } = splitName(name);
+      const extra = [business && `Business: ${business}`, phone && `Phone: ${phone}`].filter(Boolean).join('\n');
       await submitLead(
-        { first_name: first, last_name: last, email, topic: 'general', trade: trade || null, message: message.slice(0, 5000) },
-        `[Contact] ${name}${trade ? ` (${trade})` : ''}`,
+        { first_name: first, last_name: last, email, topic: 'general', trade: trade || null, message: (extra ? `${extra}\n\n${message}` : message).slice(0, 5000) },
+        `[Contact] ${name}${business ? `, ${business}` : ''}${trade ? ` (${trade})` : ''}`,
       );
       form.reset();
-      if (status) {
-        status.textContent = "Thanks! Your message is in. We'll reply by email within one business day.";
-        status.dataset.state = 'ok';
-      }
+      show("Thanks! Your message is in. We'll reply by email.", 'ok');
     } catch (err) {
-      if (status) {
-        status.textContent = (err as Error).message;
-        status.dataset.state = 'error';
-      }
+      show((err as Error).message, 'error');
     } finally {
       if (button) button.disabled = false;
     }
@@ -110,91 +84,24 @@ import Icon from '../components/Icon.astro';
 </script>
 
 <style>
-  h1 {
-    font-size: clamp(2.3rem, 5.5vw, 3.8rem);
-  }
-  .contact {
-    display: grid;
-    gap: 40px;
-  }
-  @media (min-width: 900px) {
-    .contact {
-      grid-template-columns: 1fr 1fr;
-      gap: 72px;
-      align-items: start;
-    }
-  }
-  .ways {
-    list-style: none;
-    padding: 0;
-    margin: 32px 0 0;
-    display: grid;
-    gap: 22px;
-  }
-  .ways li {
-    display: grid;
-    grid-template-columns: 24px 1fr;
-    gap: 14px;
-  }
-  .ways svg {
-    color: var(--brand);
-    margin-top: 2px;
-  }
-  .ways strong {
-    display: block;
-    margin-bottom: 2px;
-  }
-  .ways span,
-  .ways a {
-    color: var(--ink-2);
-  }
-  .form {
-    display: grid;
-    gap: 16px;
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-l);
-    padding: 28px 24px;
-  }
-  label {
-    display: grid;
-    gap: 6px;
+  .status {
+    margin: 0;
+    font-size: 15px;
     font-weight: 600;
-    font-size: 0.95rem;
-  }
-  input,
-  textarea {
-    font: inherit;
-    font-weight: 400;
-    padding: 12px 14px;
-    border: 1px solid var(--line-2);
-    border-radius: var(--radius-s);
-    background: var(--paper);
-    color: var(--ink);
-  }
-  input:focus,
-  textarea:focus {
-    outline: 3px solid var(--mint-2);
-    border-color: var(--brand);
   }
   .status:empty {
     display: none;
   }
-  .status {
-    font-size: 0.95rem;
-    padding: 10px 12px;
-    border-radius: var(--radius-s);
-  }
   .status[data-state='ok'] {
-    background: var(--mint);
     color: var(--brand-deep);
   }
   .status[data-state='error'] {
-    background: #fbe9e7;
-    color: #8a2a1b;
+    color: #b42318;
   }
-  .form .btn {
-    justify-self: start;
-    margin-top: 6px;
+  #contact-form input:focus,
+  #contact-form select:focus,
+  #contact-form textarea:focus {
+    outline: 3px solid var(--brand);
+    outline-offset: 1px;
   }
 </style>

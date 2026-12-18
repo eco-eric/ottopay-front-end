@@ -1,28 +1,32 @@
 /* OttoPay marketing site — design tokens and base styles */
 
 :root {
-  --paper: #f4f3ee;
-  --paper-2: #ebeae3;
+  --paper: #ffffff;
+  --paper-2: #f3f6f4;
   --white: #ffffff;
-  --ink: #15201c;
-  --ink-2: #4a5751;
-  --ink-3: #7a857f;
-  --line: #d9d8d0;
-  --line-2: #c5c4bb;
-  --brand: #0f7a66;
-  --brand-deep: #0b5c4d;
-  --mint: #d8efe7;
-  --mint-2: #bfe3d7;
-  --amber: #f2a93b;
-  --amber-deep: #d98f1f;
-  --amber-ink: #3a2a08;
-  --slate: #1b2622;
-  --slate-2: #243129;
-  --slate-text: #e8ebe6;
-  --slate-muted: #a9b3ac;
+  --ink: #0f1714;
+  --ink-2: #45524d;
+  --ink-3: #6b7772;
+  --line: #dde3e0;
+  --line-2: #c9d2ce;
+  --brand: #0d9488;
+  --brand-deep: #0b7a70;
+  --mint: #e3f4f1;
+  --mint-2: #b9dcd6;
+  --amber: #f5a524;
+  --amber-deep: #e2950f;
+  --amber-ink: #1a1405;
+  --slate: #0b3b37;
+  --slate-2: #0f4a45;
+  --slate-text: #e3f4f1;
+  --slate-muted: #b9dcd6;
 
-  --font-display: "Bricolage Grotesque", "Arial Black", sans-serif;
-  --font-body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-display: Archivo, "Arial Black", sans-serif;
+  --font-body: Archivo, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --footer: #0f1714;
+  --footer-text: #b7c2bd;
 
   --radius-s: 6px;
   --radius-m: 12px;
@@ -30,7 +34,7 @@
 
   --measure: 62ch;
   --gutter: 20px;
-  --container: 1180px;
+  --container: 1200px;
 }
 
 *,
@@ -75,6 +79,10 @@ svg {
 
 a {
   color: var(--brand-deep);
+}
+
+a:hover {
+  color: #0b3b37;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
@@ -91,7 +99,8 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 800;
+  font-stretch: 112%;
+  font-weight: 850;
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin: 0;
@@ -182,11 +191,11 @@ p + p {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  min-height: 52px;
-  padding: 0 24px;
-  border-radius: 999px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 10px;
   font-family: var(--font-body);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.02rem;
   text-decoration: none;
   border: 2px solid transparent;
@@ -392,4 +401,83 @@ th {
 }
 .stack-l > * + * {
   margin-top: 32px;
+}
+
+/* Redesign (Dec 2026, "shop ledger"): shared classes used by the page markup */
+
+.h {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  margin: 0;
+}
+
+.m {
+  font-family: var(--font-mono);
+}
+
+.wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+
+.btn {
+  box-sizing: border-box;
+}
+
+.amber {
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+
+.amber:hover {
+  background: var(--amber-deep);
+  color: var(--amber-ink);
+}
+
+.ghost {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.ghost:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.on-dark {
+  border: 1.5px solid #8fd3c9;
+  color: #fff;
+}
+
+.on-dark:hover {
+  background: #fff;
+  color: var(--ink);
+}
+
+.nw {
+  white-space: nowrap;
+}
+
+/* The hero phone and similar fixed-size drawings shrink to fit a phone screen. */
+@media (max-width: 600px) {
+  .stack {
+    width: 520px !important;
+    max-width: none !important;
+    transform: scale(0.64);
+    transform-origin: top left;
+    margin: 0 -187px -234px 0;
+  }
+  .pad {
+    padding: 24px !important;
+  }
+}
+
+/* Anchor targets clear the sticky header */
+[id] {
+  scroll-margin-top: 88px;
 }

@@ -21,6 +21,11 @@
   },
   "redirects": [
     {
+      "source": "/why-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
       "source": "/auth",
       "destination": "https://app.ottopay.pro/auth",
       "permanent": true
