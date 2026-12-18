@@ -81,14 +81,9 @@ const { kind, kindHref, heading, lede, author, date, heroImage, heroAlt = '', ht
   .article {
     padding: clamp(36px, 6vw, 72px) 0 clamp(56px, 8vw, 96px);
   }
-  .article-head,
-  .hero-wrap,
-  .article .container > * {
+  /* One centered 780px column for the header, hero and body. */
+  .article > .container {
     max-width: 780px;
-  }
-  .article .container {
-    margin-left: auto;
-    margin-right: auto;
   }
   .kind {
     display: inline-block;

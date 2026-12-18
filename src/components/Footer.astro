@@ -3,27 +3,25 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
-  <div class="container footer-inner">
+  <div class="wrap footer-inner">
     <div class="about">
       <a class="brand" href="/">
-        <img src="/img/otto.png" alt="" width="54" height="29" />
-        <span>OttoPay</span>
+        <img src="/img/otto-mark.png" alt="" width="36" height="36" />
+        <span class="h">OttoPay</span>
       </a>
-      <p>Invoicing and payments built for the trades. Send the invoice from the driveway and get paid before you're home.</p>
-      <p class="made">Made in Dallas–Fort Worth by a contractor with 20 years in the field.</p>
+      <p>Invoicing, payments and books for the trades. Made in Dallas–Fort Worth.</p>
     </div>
 
     <nav aria-label="Product">
-      <h4>Product</h4>
+      <strong>Product</strong>
       <a href="/features">Features</a>
       <a href="/pricing">Pricing</a>
-      <a href="/why-us">Why OttoPay</a>
       <a href="https://app.ottopay.pro/auth?mode=signup">Start free</a>
       <a href="https://app.ottopay.pro/auth">Log in</a>
     </nav>
 
-    <nav aria-label="Resources">
-      <h4>Resources</h4>
+    <nav aria-label="Learn">
+      <strong>Learn</strong>
       <a href="/blog">Blog</a>
       <a href="/guides">Guides for the trades</a>
       <a href="/hvac">HVAC</a>
@@ -32,7 +30,7 @@ const year = new Date().getFullYear();
     </nav>
 
     <nav aria-label="Company">
-      <h4>Company</h4>
+      <strong>Company</strong>
       <a href="/about">About</a>
       <a href="/contact">Contact</a>
       <a href="https://workedge.pro">WorkEdge Pro</a>
@@ -40,80 +38,65 @@ const year = new Date().getFullYear();
       <a href="https://app.ottopay.pro/terms">Terms</a>
     </nav>
   </div>
-  <div class="container legal">
-    <span>© {year} OttoPay, an EcoSource IQ product. All rights reserved.</span>
-  </div>
+  <div class="wrap legal">© {year} OttoPay, an EcoSource IQ product. Works with WorkEdge Pro and Trade OS.</div>
 </footer>
 
 <style>
   .footer {
-    background: var(--slate);
-    color: var(--slate-text);
-    padding: clamp(48px, 7vw, 80px) 0 28px;
+    background: var(--footer);
+    color: var(--footer-text);
   }
   .footer-inner {
-    display: grid;
-    gap: 40px;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding-top: 64px;
+    padding-bottom: 40px;
   }
-  .footer-inner .about {
-    grid-column: 1 / -1;
-  }
-  @media (min-width: 760px) {
-    .footer-inner .about {
-      grid-column: auto;
-    }
-  }
-  @media (min-width: 760px) {
-    .footer-inner {
-      grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    }
+  .about {
+    flex: 2 1 280px;
+    min-width: 0;
   }
   .brand {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--white);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.35rem;
-    margin-bottom: 16px;
   }
   .brand img {
-    height: 28px;
-    width: auto;
+    width: 36px;
+    height: 36px;
+  }
+  .brand span {
+    font-size: 20px;
+    color: #fff;
   }
   .about p {
-    color: var(--slate-muted);
-    max-width: 44ch;
-  }
-  .made {
-    margin-top: 12px;
-    font-size: 0.95rem;
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 16px 0 0;
+    max-width: 320px;
   }
   nav {
-    display: grid;
+    flex: 1 1 140px;
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-    align-content: start;
+    font-size: 15px;
   }
-  nav h4 {
-    color: var(--white);
-    font-size: 1rem;
-    margin-bottom: 6px;
+  nav strong {
+    color: #fff;
   }
   nav a {
-    color: var(--slate-muted);
-    text-decoration: none;
+    color: var(--footer-text);
   }
   nav a:hover {
-    color: var(--white);
+    color: #fff;
   }
   .legal {
-    margin-top: 48px;
+    border-top: 1px solid #26322e;
     padding-top: 20px;
-    border-top: 1px solid var(--slate-2);
-    font-size: 0.9rem;
-    color: var(--slate-muted);
+    padding-bottom: 28px;
+    font-size: 13px;
   }
 </style>
