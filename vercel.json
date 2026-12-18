@@ -152,12 +152,12 @@
     },
     {
       "source": "/mobile-app",
-      "destination": "/features#field",
+      "destination": "/features#anywhere",
       "permanent": true
     },
     {
       "source": "/integrations",
-      "destination": "/features#business",
+      "destination": "/features#anywhere",
       "permanent": true
     },
     {
