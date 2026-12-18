@@ -35,7 +35,7 @@ const posts = (await getBlogPosts()).map((p) => ({
                 {p.image ? (
                   <img src={p.image} alt="" width="1200" height="630" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" />
                 ) : (
-                  <div class="placeholder" aria-hidden="true"><img src="/img/otto.png" alt="" width="120" height="62" loading="lazy" /></div>
+                  <div class="placeholder" aria-hidden="true"><img src="/img/otto.png" alt="" width="120" height="64" loading="lazy" /></div>
                 )}
                 <div class="card-body">
                   <p class="date">{p.date}</p>
