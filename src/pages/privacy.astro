@@ -73,7 +73,7 @@ import LegalPage from '../components/LegalPage.astro';
   <p><strong>We never sell your information or your customers' information, and we do not use it for advertising.</strong></p>
 
   <h2 id="ai">4. AI features</h2>
-  <p>OttoPay includes an assistant called Otto that can write invoice lines, read receipt photos, draft follow-ups and answer questions about your own numbers. When you use these features, the text or image you send and the business records needed to answer are processed by an AI model provider (currently through OpenRouter) to produce the result. We send only what the feature needs. We do not allow these providers to use your data to train their models where we can control that setting, and we do not use your data to train our own models.</p>
+  <p>OttoPay includes an assistant called Otto that can write invoice lines, read receipt photos, draft follow-ups and answer questions about your own numbers. When you use these features, the text or image you send and the business records needed to answer are processed by an AI model provider (currently through the Vercel AI Gateway) to produce the result. We send only what the feature needs. We do not allow these providers to use your data to train their models where we can control that setting, and we do not use your data to train our own models.</p>
 
   <h2 id="sms">5. Text messages and email</h2>
   <p>OttoPay sends invoices, estimates, receipts and reminders by text message and email on behalf of the contractor who uses OttoPay. Customers receive these messages because they do business with that contractor.</p>
@@ -89,7 +89,7 @@ import LegalPage from '../components/LegalPage.astro';
   <ul>
     <li><strong>With your customers:</strong> when you send an estimate, invoice or receipt, your customer sees your business details and what the document contains.</li>
     <li><strong>With people on your team:</strong> according to the roles and permissions you set.</li>
-    <li><strong>With service providers that run OttoPay for us:</strong> Supabase (database, sign-in and file storage), Vercel (website and app hosting), Stripe (payments and subscriptions), Twilio (text messages), Resend (email), Google (sign-in), and our AI model provider (see <a href="#ai">AI features</a>). They may use the information only to provide their service to us.</li>
+    <li><strong>With service providers that run OttoPay for us:</strong> Supabase (database, sign-in and file storage), Vercel (website and app hosting, and the AI Gateway), Stripe (payments and subscriptions), Twilio (text messages), Resend (email), Google (sign-in), and our AI model provider (see <a href="#ai">AI features</a>). They may use the information only to provide their service to us.</li>
     <li><strong>With apps you connect:</strong> such as WorkEdge Pro or Trade OS, when you turn that connection on.</li>
     <li><strong>For legal reasons:</strong> to comply with law, a court order or a valid government request, or to protect the rights and safety of our users or others.</li>
     <li><strong>In a business transfer:</strong> if OttoPay is part of a merger or sale, with notice to you before your information becomes subject to a different privacy policy.</li>
