@@ -53,7 +53,7 @@ const PAGE_COLUMNS =
   'url_path,template_id,title,excerpt,body_markdown,author_name,hero_image_url,meta_title,meta_description,canonical_url,og_title,og_description,og_image_url,structured_data,published_at,updated_at,trade,metro';
 
 // Paths the hand-built pages own. A content row with one of these paths is skipped.
-export const RESERVED_PATHS = new Set(['/', '/features', '/pricing', '/why-us', '/about', '/contact', '/blog', '/guides', '/404']);
+export const RESERVED_PATHS = new Set(['/', '/features', '/pricing', '/why-us', '/about', '/contact', '/blog', '/guides', '/privacy', '/terms', '/delete-account', '/404']);
 
 const env = (name: string) => process.env[name]?.trim() || (import.meta.env as Record<string, string | undefined>)[name]?.trim();
 
