@@ -166,16 +166,6 @@
       "permanent": true
     },
     {
-      "source": "/privacy",
-      "destination": "https://app.ottopay.pro/privacy",
-      "permanent": false
-    },
-    {
-      "source": "/terms",
-      "destination": "https://app.ottopay.pro/terms",
-      "permanent": false
-    },
-    {
       "source": "/signup",
       "destination": "https://app.ottopay.pro/auth?mode=signup",
       "permanent": false

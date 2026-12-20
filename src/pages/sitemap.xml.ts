@@ -1,7 +1,7 @@
 import { getBlogPosts, getContentPages } from '../lib/content';
 
 const SITE = 'https://ottopay.pro';
-const STATIC = ['', '/features', '/pricing', '/about', '/contact', '/blog', '/guides'];
+const STATIC = ['', '/features', '/pricing', '/about', '/contact', '/blog', '/guides', '/privacy', '/terms', '/delete-account'];
 
 const day = (iso?: string | null) => (iso ? new Date(iso).toISOString().slice(0, 10) : undefined);
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
