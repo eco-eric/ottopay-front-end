@@ -1,11 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PLANS, EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS } from '../lib/plans';
+import { PLANS, priceText, EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS, type PlanId } from '../lib/plans';
+
+const { free, solo, pro, team } = PLANS;
+const cards: { id: PlanId; about: string; button: string; badge?: string; features: string[] }[] = [
+  { id: 'free', about: 'For trying it out, or cash-and-check shops.', button: 'Start free',
+    features: [`${free.includedUsers} user`, 'Unlimited invoices and estimates', 'Snap receipts and track expenses', 'Record cash and check payments'] },
+  { id: 'solo', about: 'For the owner-operator who wants to get paid online.', button: 'Choose Solo',
+    features: [`${solo.includedUsers} users included`, 'Everything in Free', 'Card and bank payments to your own Stripe', 'Automatic reminders', 'Data export'] },
+  { id: 'pro', about: 'For a growing shop that wants its books in one place.', button: `Start ${TRIAL_DAYS}-day free trial`, badge: 'MOST SHOPS',
+    features: [`${pro.includedUsers} users included`, 'Everything in Solo', 'Otto AI included', 'Full books: ledger, bank matching, bills, P&L', 'Reports', 'Bookkeeper login', 'WorkEdge Pro sync'] },
+  { id: 'team', about: 'For an owner with a crew invoicing in the field.', button: 'Choose Team',
+    features: [`${team.includedUsers} users included`, 'Everything in Pro', 'Otto CFO advice', 'Per-person permissions for each tech', 'Techs snap receipts without seeing the books'] },
+];
+
+// true is a check mark, false a dash. In the order Free, Solo, Pro, Team.
+type Cell = boolean | string;
+const extra = `$${EXTRA_USER_MONTHLY_PRICE}/mo or $${EXTRA_USER_YEARLY_PRICE}/yr each`;
+const compare: [string, Cell, Cell, Cell, Cell][] = [
+  ['Users included', ...([free, solo, pro, team].map((p) => String(p.includedUsers)) as [string, string, string, string])],
+  ['Extra users', false, extra, extra, extra],
+  ['Invoices and estimates', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['Receipts and expenses', true, true, true, true],
+  ['Record cash and checks', true, true, true, true],
+  ['Online card and bank payments', false, true, true, true],
+  ['Optional card cost built into prices', false, true, true, true],
+  ['Automatic payment reminders', false, true, true, true],
+  ['Data export (CSV)', false, true, true, true],
+  ['Otto AI', false, false, 'Included', 'Included'],
+  ['Reports', false, false, true, true],
+  ['Books: ledger, bank matching, bills, P&L, balance sheet', false, false, true, true],
+  ['Bookkeeper login', false, false, true, true],
+  ['Per-person permissions', false, false, true, true],
+  ['WorkEdge Pro sync', false, false, true, true],
+  ['Otto CFO advice', false, false, false, true],
+];
 ---
 
 <Base
-  title="OttoPay Pricing: Free, Pro and Team plans"
-  description="Start free with unlimited invoices and estimates. Add card payments, full books and Otto AI on Pro or Team. Flat monthly or yearly price, no percentage of your payments."
+  title="OttoPay Pricing: Free, Solo, Pro and Team plans"
+  description="Start free with unlimited invoices and estimates. Take card payments on Solo, and add full books and Otto AI on Pro or Team. Flat monthly or yearly price, no percentage of your payments."
 >
 <!-- PRICING HERO -->
 <section style="background: #F3F6F4; border-bottom: 1px solid #DDE3E0">
@@ -13,39 +47,34 @@ import { PLANS, EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS } 
 <div style="text-align: center; max-width: 820px; margin: 0 auto">
 <div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">PRICING</div>
 <h1 class="h" style="font-size: clamp(42px, 5.6vw, 72px); margin-top: 16px">Flat plans. Zero cut of your payments.</h1>
-<p style="font-size: 20px; line-height: 1.55; color: #45524D; margin: 22px auto 0; max-width: 620px">Start free with unlimited invoices. Upgrade when you want card payments, Otto and full books. Every paid plan starts with a {TRIAL_DAYS}-day trial, no card.</p>
+<p style="font-size: 20px; line-height: 1.55; color: #45524D; margin: 22px auto 0; max-width: 620px">Start free with unlimited invoices. Upgrade when you want card payments, Otto and full books. Try Pro free for {TRIAL_DAYS} days, no card.</p>
 <div role="group" aria-label="Billing period" style="display: inline-flex; gap: 4px; padding: 4px; margin-top: 32px; background: #ffffff; border: 1px solid #C9D2CE; border-radius: 12px">
 <button type="button" class="period" data-period="monthly" aria-pressed="true">Monthly</button>
 <button type="button" class="period" data-period="yearly" aria-pressed="false">Yearly · 2 months free</button>
 </div>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 48px; align-items: stretch">
-<div style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #DDE3E0; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column">
-<div style="font-weight: 800; font-size: 22px">Free</div>
-<p style="font-size: 15px; color: #5F6B66; margin: 6px 0 0">For trying it out, or cash-and-check shops.</p>
-<div style="margin-top: 24px"><span class="h" style="font-size: 56px">$0</span></div>
-<div class="m" style="font-size: 13px; color: #5F6B66; margin-top: 6px; min-height: 20px">Free for good</div>
-<a href="https://app.ottopay.pro/auth?mode=signup" class="btn ghost" style="margin-top: 24px; width: 100%">Start free</a>
-<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>1 user</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Unlimited invoices and estimates</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Snap receipts and track expenses</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Record cash and check payments</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>10 tries of Otto AI</span></li></ul>
+<div class="plans">
+{cards.map(({ id, about, button, badge, features }) => {
+  const p = PLANS[id];
+  const each = priceText(p.yearlyMonthlyPrice);
+  return (
+    <div class:list={['plan', { main: badge }]}>
+      <div class="plan-name"><span>{p.name}</span>{badge && <span class="m badge">{badge}</span>}</div>
+      <p class="plan-about">{about}</p>
+      {id === 'free' ? (<>
+        <div class="plan-price"><span class="h">$0</span></div>
+        <div class="m plan-billed">Free for good</div>
+      </>) : (<>
+        <div class="plan-price"><span class="h">$<span data-monthly={p.monthlyPrice} data-yearly={each}>{p.monthlyPrice}</span></span><span class="per"> /month</span></div>
+        <div class="m plan-billed"><span data-monthly={`Billed monthly · or $${each}/mo yearly`} data-yearly={`Billed $${priceText(p.yearlyPrice)} yearly`}>Billed monthly · or ${each}/mo yearly</span></div>
+      </>)}
+      <a href="https://app.ottopay.pro/auth?mode=signup" class:list={['btn', badge ? 'amber' : 'ghost']}>{button}</a>
+      <ul>{features.map((f) => <li><span class="tick">✓</span><span>{f}</span></li>)}</ul>
+    </div>
+  );
+})}
 </div>
-<div style="flex: 1 1 300px; min-width: 0; background: #0B3B37; color: #ffffff; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; box-shadow: 0 24px 48px -24px rgba(11,59,55,0.6)">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-weight: 800; font-size: 22px">Pro</span><span class="m" style="font-size: 11px; background: #F5A524; color: #1A1405; padding: 5px 8px; border-radius: 5px; font-weight: 600">MOST SHOPS</span></div>
-<p style="font-size: 15px; color: #B9DCD6; margin: 6px 0 0">For the owner-operator, or owner plus a helper.</p>
-<div style="margin-top: 24px"><span class="h" style="font-size: 56px; color: #ffffff">$<span data-monthly={PLANS.pro.monthlyPrice} data-yearly={PLANS.pro.yearlyMonthlyPrice}>{PLANS.pro.monthlyPrice}</span></span><span style="color: #B9DCD6"> /month</span></div>
-<div class="m" style="font-size: 13px; color: #8FD3C9; margin-top: 6px; min-height: 20px"><span data-monthly={`Billed monthly · or $${PLANS.pro.yearlyMonthlyPrice}/mo yearly`} data-yearly={`Billed $${PLANS.pro.yearlyMonthlyPrice * 12} yearly`}>Billed monthly · or ${PLANS.pro.yearlyMonthlyPrice}/mo yearly</span></div>
-<a href="https://app.ottopay.pro/auth?mode=signup" class="btn amber" style="margin-top: 24px; width: 100%">Start {TRIAL_DAYS}-day free trial</a>
-<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>2 users included</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>Everything in Free</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>Card and bank payments to your own Stripe</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>Full books: ledger, bank matching, bills, P&amp;L</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>Unlimited Otto AI</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>Automatic reminders, reports and export</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #E3F4F1"><span style="color: #5EEAD4; font-weight: 800">✓</span><span>WorkEdge Pro sync</span></li></ul>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; background: #ffffff; border: 1px solid #DDE3E0; border-radius: 20px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column">
-<div style="font-weight: 800; font-size: 22px">Team</div>
-<p style="font-size: 15px; color: #5F6B66; margin: 6px 0 0">For an owner with a crew invoicing in the field.</p>
-<div style="margin-top: 24px"><span class="h" style="font-size: 56px">$<span data-monthly={PLANS.team.monthlyPrice} data-yearly={PLANS.team.yearlyMonthlyPrice}>{PLANS.team.monthlyPrice}</span></span><span style="color: #5F6B66"> /month</span></div>
-<div class="m" style="font-size: 13px; color: #5F6B66; margin-top: 6px; min-height: 20px"><span data-monthly={`Billed monthly · or $${PLANS.team.yearlyMonthlyPrice}/mo yearly`} data-yearly={`Billed $${PLANS.team.yearlyMonthlyPrice * 12} yearly`}>Billed monthly · or ${PLANS.team.yearlyMonthlyPrice}/mo yearly</span></div>
-<a href="https://app.ottopay.pro/auth?mode=signup" class="btn ghost" style="margin-top: 24px; width: 100%">Start {TRIAL_DAYS}-day free trial</a>
-<ul style="list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-direction: column; gap: 12px"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>10 users included</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Everything in Pro</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Per-person permissions for each tech</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Techs snap receipts without seeing the books</span></li><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524D"><span style="color: #0B7A70; font-weight: 800">✓</span><span>Bookkeeper login</span></li></ul>
-</div>
-</div>
-<p style="text-align: center; font-size: 15px; color: #45524D; margin: 28px 0 0">Need more people? Add users to Pro or Team for <span data-monthly={`$${EXTRA_USER_MONTHLY_PRICE} a month`} data-yearly={`$${EXTRA_USER_YEARLY_PRICE} a year`}>${EXTRA_USER_MONTHLY_PRICE} a month</span> each.</p>
+<p style="text-align: center; font-size: 15px; color: #45524D; margin: 28px auto 0">Need more people? Add users to Solo, Pro or Team for <span data-monthly={`$${EXTRA_USER_MONTHLY_PRICE} a month`} data-yearly={`$${EXTRA_USER_YEARLY_PRICE} a year`}>${EXTRA_USER_MONTHLY_PRICE} a month</span> each.</p>
 </div>
 </section>
 
@@ -73,19 +102,24 @@ import { PLANS, EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS } 
 <section style="background: #F7F9F8; border-top: 1px solid #DDE3E0">
 <div class="wrap" style="padding-top: 88px; padding-bottom: 88px">
 <h2 class="h" style="font-size: clamp(32px, 3.8vw, 48px)">Compare plans</h2>
-<div style="overflow-x: auto; margin-top: 32px">
-<table class="t compare" style="width: 100%; min-width: 640px">
-<thead><tr><th scope="col" style="width: 40%; text-align: left">Feature</th><th scope="col" style="width: 20%; text-align: center">Free</th><th scope="col" style="width: 20%; text-align: center; background: #E3F4F1">Pro</th><th scope="col" style="width: 20%; text-align: center">Team</th></tr></thead>
-<tbody><tr><th scope="row" style="text-align: left; font-weight: 600">Users included</th><td style="text-align: center">1</td><td style="text-align: center; background: #F2FAF8">2</td><td style="text-align: center">10</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Extra users</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8">${EXTRA_USER_MONTHLY_PRICE}/mo or ${EXTRA_USER_YEARLY_PRICE}/yr each</td><td style="text-align: center">${EXTRA_USER_MONTHLY_PRICE}/mo or ${EXTRA_USER_YEARLY_PRICE}/yr each</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Invoices and estimates</th><td style="text-align: center">Unlimited</td><td style="text-align: center; background: #F2FAF8">Unlimited</td><td style="text-align: center">Unlimited</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Receipts and expenses</th><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Record cash and checks</th><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Online card and bank payments</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Optional card cost built into prices</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Automatic payment reminders</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Otto AI</th><td style="text-align: center">10 tries</td><td style="text-align: center; background: #F2FAF8">Unlimited</td><td style="text-align: center">Unlimited</td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Reports and CSV export</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Books: ledger, bank matching, bills, P&amp;L, balance sheet</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Bookkeeper login</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">Per-person permissions</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr><tr><th scope="row" style="text-align: left; font-weight: 600">WorkEdge Pro sync</th><td style="text-align: center"><span style="color: #8A9590">—</span></td><td style="text-align: center; background: #F2FAF8"><span style="color: #0B7A70; font-weight: 700">✓</span></td><td style="text-align: center"><span style="color: #0B7A70; font-weight: 700">✓</span></td></tr></tbody>
+<table class="t compare">
+<thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Solo</th><th scope="col" class="main">Pro</th><th scope="col">Team</th></tr></thead>
+<tbody>{compare.map(([feature, ...cells]) => (
+  <tr>
+    <th scope="row">{feature}</th>
+    {cells.map((c, i) => (
+      <td class:list={{ main: i === 2 }}>{c === true ? <span class="yes" role="img" aria-label="Yes">✓</span> : c === false ? <span class="no" role="img" aria-label="No">—</span> : c}</td>
+    ))}
+  </tr>
+))}</tbody>
 </table>
-</div>
 </div>
 </section>
 
 <!-- FAQ -->
 <section class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 48px">
 <div style="flex: 1 1 300px; min-width: 0; max-width: 380px"><h2 class="h" style="font-size: clamp(32px, 3.8vw, 48px)">Straight answers</h2><p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Still wondering? <a href="/contact">Ask a human</a>. We read every message.</p></div>
-<div style="flex: 2 1 520px; min-width: 0; border-bottom: 1px solid #DDE3E0"><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Why not free with a fee on every payment?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Because a percentage grows with you. A flat plan means a $9,000 changeout costs you the same in software as a $90 service call.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Do I need a Stripe account?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Only to take card and bank payments online. OttoPay walks you through connecting a new or existing Stripe account in a few minutes.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">What does card processing cost?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Whatever Stripe charges your account, usually around 2.9% + 30¢ for cards. OttoPay adds nothing on top.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Can my customers cover the card cost?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Yes. Turn on the card cost option and your prices go up about 3% to cover it. It is built into the prices, never added as a separate line.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">What happens if I drop back to Free?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Your invoices, customers, receipts and expenses stay. Online payments, Books and extra users pause until you upgrade again.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Is there a contract?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">No. Pay monthly and cancel any time, or pay yearly and get two months free.</p></details></div>
+<div style="flex: 2 1 520px; min-width: 0; border-bottom: 1px solid #DDE3E0"><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Why not free with a fee on every payment?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Because a percentage grows with you. A flat plan means a $9,000 changeout costs you the same in software as a $90 service call.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Do I need a Stripe account?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Only to take card and bank payments online. OttoPay walks you through connecting a new or existing Stripe account in a few minutes.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">What does card processing cost?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Whatever Stripe charges your account, usually around 2.9% + 30¢ for cards. OttoPay adds nothing on top.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Can my customers cover the card cost?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Yes. Turn on the card cost option and your prices go up about 3% to cover it. It is built into the prices, never added as a separate line.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">What happens if I drop back to Free?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Your invoices, customers, receipts and expenses stay. Online payments, automatic reminders and the rest of your plan pause until you upgrade again. Nobody is removed from your team, but you can’t add anyone new.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Can I move between plans?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">Any time, up or down, in the app’s settings. If you have more people than the smaller plan allows, everyone keeps their login. You just can’t add anyone new until it fits.</p></details><details style="border-top: 1px solid #DDE3E0; padding: 20px 0"><summary style="font-size: 18px; font-weight: 700; cursor: pointer">Is there a contract?</summary><p style="font-size: 16px; line-height: 1.6; color: #45524D; margin: 12px 0 0; max-width: 720px">No. Pay monthly and cancel any time, or pay yearly and get two months free.</p></details></div>
 </section>
 <!-- FINAL CTA -->
 <section style="background: #0B3B37; color: #ffffff">
@@ -151,6 +185,94 @@ import { PLANS, EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS } 
   .t tbody tr:last-child th,
   .t tbody tr:last-child td {
     border-bottom: 0;
+  }
+  .plans {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+  @media (max-width: 1100px) {
+    .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .plans { grid-template-columns: minmax(0, 1fr); }
+  }
+  .plan {
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+  }
+  .plan-name {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    font-weight: 800;
+    font-size: 22px;
+  }
+  .badge {
+    font-size: 11px;
+    background: #f5a524;
+    color: #1a1405;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .plan-about {
+    font-size: 15px;
+    line-height: 1.45;
+    color: #5f6b66;
+    margin: 6px 0 0;
+    min-height: 44px;
+  }
+  .plan-price { margin-top: 20px; white-space: nowrap; }
+  .plan-price .h { font-size: 42px; }
+  .plan-price .per { color: #5f6b66; }
+  .plan-billed { font-size: 12px; color: #5f6b66; margin-top: 6px; min-height: 36px; }
+  .plan .btn { margin-top: 16px; width: 100%; box-sizing: border-box; }
+  .plan ul {
+    list-style: none;
+    padding: 0;
+    margin: 28px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .plan li { display: flex; gap: 10px; font-size: 15px; line-height: 1.45; color: #45524d; }
+  .tick { color: #0b7a70; font-weight: 800; }
+  .plan.main {
+    background: #0b3b37;
+    border-color: #0b3b37;
+    color: #fff;
+    box-shadow: 0 24px 48px -24px rgba(11, 59, 55, 0.6);
+  }
+  .main .plan-about, .main .per { color: #b9dcd6; }
+  .main .plan-price .h { color: #fff; }
+  .main .plan-billed { color: #8fd3c9; }
+  .plan.main li { color: #e3f4f1; }
+  .main .tick { color: #5eead4; }
+  .compare { width: 100%; margin-top: 32px; table-layout: fixed; }
+  .compare th:first-child { width: 36%; text-align: left; }
+  .compare tbody th { font-weight: 600; }
+  .compare td, .compare thead th:not(:first-child) { text-align: center; }
+  .compare thead .main { background: #e3f4f1; }
+  .compare td.main { background: #f2faf8; }
+  .yes { color: #0b7a70; font-weight: 700; }
+  .no { color: #8a9590; }
+  /* All four plans fit a phone, with no sideways scrolling. */
+  @media (max-width: 640px) {
+    .compare { font-size: 12px; }
+    .compare th, .compare td { padding: 12px 3px; }
+    .compare th:first-child { width: 32%; padding-left: 10px; }
+    .compare tbody th { font-size: 13px; line-height: 1.35; }
+    .compare thead th { font-size: 13px; }
   }
   summary::marker {
     color: var(--brand);

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { PLANS, EXTRA_USER_MONTHLY_PRICE, TRIAL_DAYS } from '../lib/plans';
 ---
 
 <Base
@@ -67,7 +68,7 @@ import Base from '../layouts/Base.astro';
 <div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
 <div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">CREW</div>
 <h2 class="h" style="font-size: 40px; margin-top: 12px">Add the crew. Decide what each one sees.</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Pro includes 2 users, Team includes 10. Each extra person is $5 a month.</p>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Solo includes {PLANS.solo.includedUsers} users, Pro includes {PLANS.pro.includedUsers} and Team includes {PLANS.team.includedUsers}. Each extra person is ${EXTRA_USER_MONTHLY_PRICE} a month.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Per-person permissions</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Switch invoices, payments, reports, books and deletes on or off for each person.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Techs snap their own receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Field techs log expenses for their jobs without seeing company money.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Locked where it counts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Sensitive permissions are enforced by the database, not just hidden on screen.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">One set of books</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Every person’s work lands in the same ledger.</p></div></div>
 </div>
@@ -77,7 +78,7 @@ import Base from '../layouts/Base.astro';
 <div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
 <div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">OTTO AI · PRO AND TEAM</div>
 <h2 class="h" style="font-size: 40px; margin-top: 12px">The office help that fits in your pocket.</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Free accounts get 10 tries to see what Otto can do.</p>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Included in Pro and Team. The {TRIAL_DAYS}-day Pro trial has it too.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Describe the job, get the lines</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">“Swapped a 3-ton condenser, 4 lb of 410A” becomes priced line items.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Reads receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Fills in the vendor, date and total from a photo.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Drafts the follow-up</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">A polite reminder for the invoice that is two weeks late.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Knows your numbers</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Ask how the month went or which customers owe you.</p></div></div>
 </div>
@@ -90,7 +91,7 @@ import Base from '../layouts/Base.astro';
 <div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">OFFLINE</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Zero bars, no problem</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Attics and crawlspaces too. It saves on the phone and syncs when you are back in range.</p></div>
 <div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">ANDROID</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">An app for your home screen</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Coming to Google Play in Q1 2027. On iPhone, add OttoPay to your home screen from the browser.</p></div>
 <div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">WORKEDGE PRO</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Document it, then bill it</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Photos, notes and equipment from WorkEdge Pro sync straight onto the invoice.</p></div>
-<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">EXPORT</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Your data is yours</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Export to CSV any time on Pro and Team, for your accountant or anything else.</p></div>
+<div style="border: 1px solid #DDE3E0; border-radius: 16px; padding: 24px"><div class="m" style="font-size: 12px; color: #0B7A70; font-weight: 600">EXPORT</div><h3 style="font-size: 18px; font-weight: 800; margin: 10px 0 0">Your data is yours</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Export to CSV any time on every paid plan, for your accountant or anything else.</p></div>
 </div>
 </div>
 </section>

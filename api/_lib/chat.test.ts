@@ -88,13 +88,13 @@ describe("OpenRouter stream", () => {
     let usage: unknown;
     const body = streamOf(
       ": OPENROUTER PROCESSING\n\n",
-      'data: {"model":"anthropic/claude-haiku-5.5","choices":[{"delta":{"content":"Pro is "}}]}\n\ndata: {"choices":[{"delta":{"content":"$29',
+      'data: {"model":"anthropic/claude-haiku-5.5","choices":[{"delta":{"content":"Pro is "}}]}\n\ndata: {"choices":[{"delta":{"content":"$49',
       '/month."}}]}\n\n',
       'data: {"choices":[{"delta":{}}],"usage":{"prompt_tokens":3000,"completion_tokens":20,"cost":0.00031}}\n\n',
       "data: [DONE]\n\n",
     );
     const text = await readAll(sseToText(body, "x", (u) => (usage = u)));
-    expect(text).toBe("Pro is $29/month.");
+    expect(text).toBe("Pro is $49/month.");
     expect(usage).toEqual({ model: "anthropic/claude-haiku-5.5", input_tokens: 3000, output_tokens: 20, cost_usd: 0.00031 });
   });
 
@@ -133,6 +133,9 @@ describe("system prompt", () => {
   it("carries the Pricing page's numbers", () => {
     expect(prompt).toContain(`$${PLANS.pro.monthlyPrice}/month`);
     expect(prompt).toContain(`$${PLANS.team.monthlyPrice}/month`);
+    // Yearly prices must read cleanly, never "$489.96" or "$82.5/".
+    expect(prompt).toContain("$40.83/month billed yearly ($490 a year)");
+    expect(prompt).toContain("$65.83/month billed yearly ($790 a year)");
     expect(prompt).toContain("https://app.ottopay.pro/auth?mode=signup");
     expect(prompt).toContain("the Pricing page");
     expect(prompt).not.toContain("{APP}");
@@ -183,13 +186,13 @@ describe("the /api/chat handler", () => {
     let sentBody: { messages: { role: string; content: string }[] } | undefined;
     globalThis.fetch = (async (_u: string, init: RequestInit) => {
       sentBody = JSON.parse(String(init.body));
-      return new Response(streamOf('data: {"choices":[{"delta":{"content":"Pro is $29 a month."}}]}\n\n'), { status: 200 });
+      return new Response(streamOf('data: {"choices":[{"delta":{"content":"Pro is $49 a month."}}]}\n\n'), { status: 200 });
     }) as unknown as typeof fetch;
     try {
       expect(await (await handler(new Request("https://ottopay.pro/api/chat"))).json()).toEqual({ enabled: true });
       const res = await handler(post({ messages: [{ role: "user", content: "What does Pro cost?" }], page: "/pricing" }));
       expect(res.status).toBe(200);
-      expect(await res.text()).toBe("Pro is $29 a month.");
+      expect(await res.text()).toBe("Pro is $49 a month.");
       expect(sentBody?.messages[0].role).toBe("system");
       expect(sentBody?.messages.at(-1)).toEqual({ role: "user", content: "What does Pro cost?" });
 
