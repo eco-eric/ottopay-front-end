@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { PLANS, EXTRA_USER_MONTHLY_PRICE } from '../lib/plans';
 ---
 
 <Base
@@ -67,7 +68,7 @@ import Base from '../layouts/Base.astro';
 <div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
 <div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">CREW</div>
 <h2 class="h" style="font-size: 40px; margin-top: 12px">Add the crew. Decide what each one sees.</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Pro includes 2 users, Team includes 10. Each extra person is $5 a month.</p>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Pro includes {PLANS.pro.includedUsers} users, Team includes {PLANS.team.includedUsers}. Each extra person is ${EXTRA_USER_MONTHLY_PRICE} a month.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Per-person permissions</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Switch invoices, payments, reports, books and deletes on or off for each person.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Techs snap their own receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Field techs log expenses for their jobs without seeing company money.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Locked where it counts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Sensitive permissions are enforced by the database, not just hidden on screen.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">One set of books</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Every person’s work lands in the same ledger.</p></div></div>
 </div>

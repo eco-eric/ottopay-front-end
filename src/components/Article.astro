@@ -3,6 +3,7 @@
 // a sign-up box with the current plans, and links to related reading.
 import { APP_SIGNUP } from '../lib/markdown';
 import { imageSrc } from '../lib/content';
+import { PLANS } from '../lib/plans';
 
 interface Link {
   href: string;
@@ -53,7 +54,7 @@ const { kind, kindHref, heading, lede, author, date, heroImage, heroAlt = '', ht
     <aside class="signup" aria-label="Try OttoPay">
       <div>
         <h2>Invoice from the truck, get paid the same day</h2>
-        <p>Free plan to start. Pro is $29 a month and Team is $59. OttoPay never takes a cut of your card payments.</p>
+        <p>Free plan to start. Pro is ${PLANS.pro.monthlyPrice} a month and Team is ${PLANS.team.monthlyPrice}. OttoPay never takes a cut of your card payments.</p>
       </div>
       <div class="btn-row">
         <a class="btn btn-primary" href={APP_SIGNUP}>Start free</a>

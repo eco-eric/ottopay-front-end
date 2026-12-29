@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PLANS, TRIAL_DAYS } from '../lib/plans';
+import { PLANS, priceText, TRIAL_DAYS } from '../lib/plans';
 ---
 
 <Base
@@ -230,8 +230,8 @@ import { PLANS, TRIAL_DAYS } from '../lib/plans';
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 40px">
 <div style="flex: 1 1 260px; min-width: 0; background: #fff; border: 1px solid #DDE3E0; border-radius: 16px; padding: 28px"><div style="font-weight: 800; font-size: 18px">Free</div><div class="h" style="font-size: 44px; margin-top: 10px">$0</div><p style="font-size: 15px; line-height: 1.5; color: #45524D; margin: 12px 0 0">Unlimited invoices and estimates. Receipts and expenses. Record cash and checks.</p></div>
-<div style="flex: 1 1 260px; min-width: 0; background: #fff; border: 2px solid #0D9488; border-radius: 16px; padding: 27px; position: relative"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 800; font-size: 18px">Pro</span><span class="m" style="font-size: 11px; background: #0B7A70; color: #fff; padding: 5px 8px; border-radius: 5px">{TRIAL_DAYS}-DAY FREE TRIAL</span></div><div style="margin-top: 10px"><span class="h" style="font-size: 44px">${PLANS.pro.monthlyPrice}</span><span style="color: #5F6B66"> /mo</span></div><p style="font-size: 15px; line-height: 1.5; color: #45524D; margin: 12px 0 0">Online payments, full books, Otto AI, reminders and reports. {PLANS.pro.includedUsers} users. ${PLANS.pro.yearlyMonthlyPrice}/mo paid yearly.</p></div>
-<div style="flex: 1 1 260px; min-width: 0; background: #fff; border: 1px solid #DDE3E0; border-radius: 16px; padding: 28px"><div style="font-weight: 800; font-size: 18px">Team</div><div style="margin-top: 10px"><span class="h" style="font-size: 44px">${PLANS.team.monthlyPrice}</span><span style="color: #5F6B66"> /mo</span></div><p style="font-size: 15px; line-height: 1.5; color: #45524D; margin: 12px 0 0">Everything in Pro for up to {PLANS.team.includedUsers} people, with per-person permissions. ${PLANS.team.yearlyMonthlyPrice}/mo paid yearly.</p></div>
+<div style="flex: 1 1 260px; min-width: 0; background: #fff; border: 2px solid #0D9488; border-radius: 16px; padding: 27px; position: relative"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 800; font-size: 18px">Pro</span><span class="m" style="font-size: 11px; background: #0B7A70; color: #fff; padding: 5px 8px; border-radius: 5px">{TRIAL_DAYS}-DAY FREE TRIAL</span></div><div style="margin-top: 10px"><span class="h" style="font-size: 44px">${PLANS.pro.monthlyPrice}</span><span style="color: #5F6B66"> /mo</span></div><p style="font-size: 15px; line-height: 1.5; color: #45524D; margin: 12px 0 0">Online payments, full books, Otto AI, reminders and reports. {PLANS.pro.includedUsers} users. ${priceText(PLANS.pro.yearlyMonthlyPrice)}/mo paid yearly.</p></div>
+<div style="flex: 1 1 260px; min-width: 0; background: #fff; border: 1px solid #DDE3E0; border-radius: 16px; padding: 28px"><div style="font-weight: 800; font-size: 18px">Team</div><div style="margin-top: 10px"><span class="h" style="font-size: 44px">${PLANS.team.monthlyPrice}</span><span style="color: #5F6B66"> /mo</span></div><p style="font-size: 15px; line-height: 1.5; color: #45524D; margin: 12px 0 0">Everything in Pro for up to {PLANS.team.includedUsers} people, with per-person permissions. ${priceText(PLANS.team.yearlyMonthlyPrice)}/mo paid yearly.</p></div>
 </div>
 </div>
 </section>

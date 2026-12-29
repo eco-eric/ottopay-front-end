@@ -6,7 +6,7 @@
  * "Ask support" topics are claims the site makes in more than one way, or that we haven't confirmed.
  * The bot won't promise them. Move a line up into FACTS once it's confirmed.
  */
-import { EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, MAX_CARD_SURCHARGE_PERCENT, PLANS, TRIAL_DAYS } from "../../src/lib/plans";
+import { EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, MAX_CARD_SURCHARGE_PERCENT, PLANS, priceText, TRIAL_DAYS } from "../../src/lib/plans";
 
 const { free, pro, team } = PLANS;
 
@@ -27,8 +27,8 @@ export const FACTS = `
 
 ## Plans and prices (US dollars)
 - ${free.name}: $0. ${free.includedUsers} user. Unlimited invoices and estimates; customers, jobs and catalog; send by text or email; record cash, check and other payments. Try Otto AI ${free.aiFreeUses} times. No online card payments, no extra users, no reports or data export.
-- ${pro.name}: $${pro.monthlyPrice}/month, or $${pro.yearlyMonthlyPrice}/month billed yearly ($${pro.yearlyMonthlyPrice * 12} a year). ${pro.includedUsers} users included. Everything in Free, plus card payments into your own Stripe account, charging a card on site, reports and data export, and the full Otto AI. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
-- ${team.name}: $${team.monthlyPrice}/month, or $${team.yearlyMonthlyPrice}/month billed yearly ($${team.yearlyMonthlyPrice * 12} a year). Up to ${team.includedUsers} users included, $${EXTRA_USER_MONTHLY_PRICE}/month per extra user after ${team.includedUsers} ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans). Everything in Pro, one bill for the whole team.
+- ${pro.name}: $${pro.monthlyPrice}/month, or $${priceText(pro.yearlyMonthlyPrice)}/month billed yearly ($${priceText(pro.yearlyPrice)} a year). ${pro.includedUsers} users included. Everything in Free, plus card payments into your own Stripe account, charging a card on site, reports and data export, and the full Otto AI. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
+- ${team.name}: $${team.monthlyPrice}/month, or $${priceText(team.yearlyMonthlyPrice)}/month billed yearly ($${priceText(team.yearlyPrice)} a year). Up to ${team.includedUsers} users included, $${EXTRA_USER_MONTHLY_PRICE}/month per extra user after ${team.includedUsers} ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans). Everything in Pro, one bill for the whole team.
 - Yearly billing is about 2 months free compared with monthly.
 - Free trial: everything in Pro for ${TRIAL_DAYS} days, no card needed. Add a card before it ends to keep Pro; otherwise the account moves to Free and keeps all invoices and estimates.
 - Change plans, or switch between monthly and yearly, any time in Settings. No contracts and no cancellation charges. After cancelling you keep your plan until the end of the billing period, then move to Free.
