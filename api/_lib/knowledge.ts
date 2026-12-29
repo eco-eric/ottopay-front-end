@@ -26,9 +26,9 @@ export const FACTS = `
 - Sign up free at {APP}/auth?mode=signup. No credit card needed to start.
 
 ## Plans and prices (US dollars)
-- ${free.name}: $0. ${free.includedUsers} user. Unlimited invoices and estimates; customers, jobs and catalog; send by text or email; record cash, check and other payments. Try Otto AI ${free.aiFreeUses} times. No online card payments, no extra users, no reports or data export.
+- ${free.name}: $0. ${free.includedUsers} user. Unlimited invoices and estimates; customers, jobs and catalog; send by text or email; record cash, check and other payments. No Otto AI, no online card payments, no extra users, no reports or data export.
 - ${pro.name}: $${pro.monthlyPrice}/month, or $${priceText(pro.yearlyMonthlyPrice)}/month billed yearly ($${priceText(pro.yearlyPrice)} a year). ${pro.includedUsers} users included. Everything in Free, plus card payments into your own Stripe account, charging a card on site, reports and data export, and the full Otto AI. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
-- ${team.name}: $${team.monthlyPrice}/month, or $${priceText(team.yearlyMonthlyPrice)}/month billed yearly ($${priceText(team.yearlyPrice)} a year). Up to ${team.includedUsers} users included, $${EXTRA_USER_MONTHLY_PRICE}/month per extra user after ${team.includedUsers} ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans). Everything in Pro, one bill for the whole team.
+- ${team.name}: $${team.monthlyPrice}/month, or $${priceText(team.yearlyMonthlyPrice)}/month billed yearly ($${priceText(team.yearlyPrice)} a year). Up to ${team.includedUsers} users included, $${EXTRA_USER_MONTHLY_PRICE}/month per extra user after ${team.includedUsers} ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans). Everything in Pro plus Otto CFO advice, one bill for the whole team.
 - Yearly billing is about 2 months free compared with monthly.
 - Free trial: everything in Pro for ${TRIAL_DAYS} days, no card needed. Add a card before it ends to keep Pro; otherwise the account moves to Free and keeps all invoices and estimates.
 - Change plans, or switch between monthly and yearly, any time in Settings. No contracts and no cancellation charges. After cancelling you keep your plan until the end of the billing period, then move to Free.
@@ -51,7 +51,7 @@ export const FACTS = `
 - Equipment records per customer: brand, model, serial number, capacity, install date and warranty.
 - A parts and materials catalog with costs and markup.
 
-## Otto AI (included in Pro and Team; ${free.aiFreeUses} free tries on any plan)
+## Otto AI (included in Pro and Team, and in the Pro trial; not on Free)
 - Writes professional line item descriptions from a plain-English description of the job.
 - Drafts estimate line items from your catalog when you describe the job.
 - Reads receipts and parts photos and fills in the details.

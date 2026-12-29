@@ -9,8 +9,8 @@ export interface PlanRules {
   includedUsers: number;
   canAddUsers: boolean;
   onlinePayments: boolean;
-  /** null = unlimited */
-  aiFreeUses: number | null;
+  /** Otto AI. All or nothing: Free has none, not even a few tries. */
+  ottoAi: boolean;
   reports: boolean;
   dataExport: boolean;
   monthlyPrice: number;
@@ -23,15 +23,15 @@ export interface PlanRules {
 export const PLANS: Record<PlanId, PlanRules> = {
   free: {
     id: "free", name: "Free", includedUsers: 1, canAddUsers: false, onlinePayments: false,
-    aiFreeUses: 10, reports: false, dataExport: false, monthlyPrice: 0, yearlyPrice: 0, yearlyMonthlyPrice: 0,
+    ottoAi: false, reports: false, dataExport: false, monthlyPrice: 0, yearlyPrice: 0, yearlyMonthlyPrice: 0,
   },
   pro: {
     id: "pro", name: "Pro", includedUsers: 2, canAddUsers: true, onlinePayments: true,
-    aiFreeUses: null, reports: true, dataExport: true, monthlyPrice: 49, yearlyPrice: 490, yearlyMonthlyPrice: 40.83,
+    ottoAi: true, reports: true, dataExport: true, monthlyPrice: 49, yearlyPrice: 490, yearlyMonthlyPrice: 40.83,
   },
   team: {
     id: "team", name: "Team", includedUsers: 10, canAddUsers: true, onlinePayments: true,
-    aiFreeUses: null, reports: true, dataExport: true, monthlyPrice: 99, yearlyPrice: 990, yearlyMonthlyPrice: 82.5,
+    ottoAi: true, reports: true, dataExport: true, monthlyPrice: 99, yearlyPrice: 990, yearlyMonthlyPrice: 82.5,
   },
 };
 

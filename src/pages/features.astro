@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PLANS, EXTRA_USER_MONTHLY_PRICE } from '../lib/plans';
+import { PLANS, EXTRA_USER_MONTHLY_PRICE, TRIAL_DAYS } from '../lib/plans';
 ---
 
 <Base
@@ -78,7 +78,7 @@ import { PLANS, EXTRA_USER_MONTHLY_PRICE } from '../lib/plans';
 <div style="flex: 1 1 340px; min-width: 0; max-width: 420px">
 <div class="m" style="font-size: 13px; letter-spacing: 0.08em; color: #0B7A70; font-weight: 600">OTTO AI · PRO AND TEAM</div>
 <h2 class="h" style="font-size: 40px; margin-top: 12px">The office help that fits in your pocket.</h2>
-<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Free accounts get 10 tries to see what Otto can do.</p>
+<p style="font-size: 17px; line-height: 1.55; color: #45524D; margin: 16px 0 0">Included in Pro and Team. The {TRIAL_DAYS}-day Pro trial has it too.</p>
 </div>
 <div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 40px"><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Describe the job, get the lines</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">“Swapped a 3-ton condenser, 4 lb of 410A” becomes priced line items.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Reads receipts</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Fills in the vendor, date and total from a photo.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Drafts the follow-up</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">A polite reminder for the invoice that is two weeks late.</p></div><div style="padding: 22px 0; border-top: 1px solid #DDE3E0"><h3 style="font-size: 18px; font-weight: 800; margin: 0">Knows your numbers</h3><p style="font-size: 15px; line-height: 1.55; color: #45524D; margin: 8px 0 0">Ask how the month went or which customers owe you.</p></div></div>
 </div>

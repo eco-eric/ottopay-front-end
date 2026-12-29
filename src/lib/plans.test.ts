@@ -8,6 +8,10 @@ describe("plan prices", () => {
     expect([EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, TRIAL_DAYS]).toEqual([10, 100, 14]);
   });
 
+  it("have Otto AI on Pro and Team, and none on Free", () => {
+    expect([PLANS.free, PLANS.pro, PLANS.team].map((p) => p.ottoAi)).toEqual([false, true, true]);
+  });
+
   it("read cleanly when spread over 12 months", () => {
     expect([PLANS.pro, PLANS.team].map((p) => priceText(p.yearlyMonthlyPrice))).toEqual(["40.83", "82.50"]);
   });
