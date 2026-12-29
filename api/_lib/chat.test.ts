@@ -135,7 +135,7 @@ describe("system prompt", () => {
     expect(prompt).toContain(`$${PLANS.team.monthlyPrice}/month`);
     // Yearly prices must read cleanly, never "$489.96" or "$82.5/".
     expect(prompt).toContain("$40.83/month billed yearly ($490 a year)");
-    expect(prompt).toContain("$82.50/month billed yearly ($990 a year)");
+    expect(prompt).toContain("$65.83/month billed yearly ($790 a year)");
     expect(prompt).toContain("https://app.ottopay.pro/auth?mode=signup");
     expect(prompt).toContain("the Pricing page");
     expect(prompt).not.toContain("{APP}");

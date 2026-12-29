@@ -8,7 +8,7 @@
  */
 import { EXTRA_USER_MONTHLY_PRICE, EXTRA_USER_YEARLY_PRICE, MAX_CARD_SURCHARGE_PERCENT, PLANS, priceText, TRIAL_DAYS } from "../../src/lib/plans";
 
-const { free, pro, team } = PLANS;
+const { free, solo, pro, team } = PLANS;
 
 export const SUPPORT_EMAIL = "support@ottopay.pro";
 
@@ -26,24 +26,25 @@ export const FACTS = `
 - Sign up free at {APP}/auth?mode=signup. No credit card needed to start.
 
 ## Plans and prices (US dollars)
-- ${free.name}: $0. ${free.includedUsers} user. Unlimited invoices and estimates; customers, jobs and catalog; send by text or email; record cash, check and other payments. No Otto AI, no online card payments, no extra users, no reports or data export.
-- ${pro.name}: $${pro.monthlyPrice}/month, or $${priceText(pro.yearlyMonthlyPrice)}/month billed yearly ($${priceText(pro.yearlyPrice)} a year). ${pro.includedUsers} users included. Everything in Free, plus card payments into your own Stripe account, charging a card on site, reports and data export, and the full Otto AI. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
+- ${free.name}: $0. ${free.includedUsers} user. Unlimited invoices and estimates; customers, jobs and catalog; send by text or email; record cash, check and other payments. No Otto AI, no online card payments, no automatic reminders, no extra users, no books, reports or data export.
+- ${solo.name}: $${solo.monthlyPrice}/month, or $${priceText(solo.yearlyMonthlyPrice)}/month billed yearly ($${priceText(solo.yearlyPrice)} a year). ${solo.includedUsers} users included. Everything in Free, plus card and bank payments into your own Stripe account, charging a card on site, automatic reminders and data export. No Otto AI, books, reports or CFO advice. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
+- ${pro.name}: $${pro.monthlyPrice}/month, or $${priceText(pro.yearlyMonthlyPrice)}/month billed yearly ($${priceText(pro.yearlyPrice)} a year). ${pro.includedUsers} users included. Everything in Solo, plus Otto AI, full books (ledger, bank matching, bills), reports and a bookkeeper login. Extra users $${EXTRA_USER_MONTHLY_PRICE}/month each ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans).
 - ${team.name}: $${team.monthlyPrice}/month, or $${priceText(team.yearlyMonthlyPrice)}/month billed yearly ($${priceText(team.yearlyPrice)} a year). Up to ${team.includedUsers} users included, $${EXTRA_USER_MONTHLY_PRICE}/month per extra user after ${team.includedUsers} ($${EXTRA_USER_YEARLY_PRICE}/year on yearly plans). Everything in Pro plus Otto CFO advice, one bill for the whole team.
 - Yearly billing is about 2 months free compared with monthly.
-- Free trial: everything in Pro for ${TRIAL_DAYS} days, no card needed. Add a card before it ends to keep Pro; otherwise the account moves to Free and keeps all invoices and estimates.
-- Change plans, or switch between monthly and yearly, any time in Settings. No contracts and no cancellation charges. After cancelling you keep your plan until the end of the billing period, then move to Free.
+- Free trial (Pro only; Solo and Team have none): everything in Pro for ${TRIAL_DAYS} days, no card needed. Add a card before it ends to keep Pro; otherwise the account moves to Free and keeps all invoices and estimates.
+- Change plans, or switch between monthly and yearly, any time in Settings. No contracts and no cancellation charges. After cancelling you keep your plan until the end of the billing period, then move to Free. If a company has more people than its new plan allows, nobody is removed; they just can't add anyone new until it fits.
 
 ## Getting paid
 - OttoPay earns from subscriptions only. It takes no cut and adds no platform fee to any payment, on any plan.
 - Card payments go into the contractor's own Stripe account. Connect an existing Stripe account or open a free one during setup (Settings → Payments → Connect Stripe). Stripe pays out to the contractor's bank, usually within about 2 business days depending on their Stripe payout schedule.
 - Stripe charges its standard processing fee to the contractor's own account (the site quotes 2.9% + 30¢ for most US cards). OttoPay adds nothing on top.
-- Optional card cost pass-through (Pro and Team): contractors can raise their invoice line prices by up to ${MAX_CARD_SURCHARGE_PERCENT}% so customers cover card processing. It is built into the line prices, never shown as a separate fee or surcharge line. Some US states have rules on card pricing, so check your state's rules first.
+- Optional card cost pass-through (Solo, Pro and Team): contractors can raise their invoice line prices by up to ${MAX_CARD_SURCHARGE_PERCENT}% so customers cover card processing. It is built into the line prices, never shown as a separate fee or surcharge line. Some US states have rules on card pricing, so check your state's rules first.
 - Customers don't need an account or an app to pay. They open the invoice link from email or text and pay by card.
 - Cash, check and other payments can be recorded by hand. Partial payments are tracked with the remaining balance.
 
 ## Invoices and estimates
 - Invoices: pick a customer, add line items (from your saved catalog or typed in), send by email or copy the payment link to text it. Your logo, brand color, default terms, tax rates and notes go on every invoice (Settings → Business Profile). Photos can be attached. Invoice numbers are sequential with custom prefixes.
-- Payment reminders for overdue invoices can be set up in Settings → Notifications, and sent by hand from any invoice.
+- Payment reminders can be sent by hand from any invoice on every plan. Reminders that go out by themselves come with Solo, Pro and Team.
 - Estimates: send a link; the customer reviews and accepts online. Set an expiry date. Statuses: draft, sent, accepted, declined, expired, converted. An accepted estimate converts to an invoice with one tap, carrying everything over.
 
 ## Customers and equipment
@@ -51,13 +52,16 @@ export const FACTS = `
 - Equipment records per customer: brand, model, serial number, capacity, install date and warranty.
 - A parts and materials catalog with costs and markup.
 
-## Otto AI (included in Pro and Team, and in the Pro trial; not on Free)
+## Otto AI (included in Pro and Team, and in the Pro trial; not on Free or Solo)
 - Writes professional line item descriptions from a plain-English description of the job.
 - Drafts estimate line items from your catalog when you describe the job.
 - Reads receipts and parts photos and fills in the details.
 
 ## Reports (Pro and Team)
-- Income by week, month or quarter; collected tax by period; CSV export of invoices, payments and customers that works with QuickBooks, Excel or any spreadsheet.
+- Income by week, month or quarter; collected tax by period.
+
+## Data export (Solo, Pro and Team)
+- CSV export of invoices, payments and customers that works with QuickBooks, Excel or any spreadsheet.
 
 ## Phone use
 - OttoPay works in any modern phone browser. It can be added to the home screen (iPhone: Share → Add to Home Screen; Android: Menu → Install App) and opens full screen like an app.
